@@ -1,0 +1,24 @@
+# Russian translations for MenuHub
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+
+msgid "Administrator"
+msgstr "Администратор"
+
+msgid "Waiter"
+msgstr "Официант"
+
+msgid "Table"
+msgstr "Стол"
+
+msgid "Pending"
+msgstr "Ожидает"
+
+msgid "Completed"
+msgstr "Завершён"
+
+msgid "Cancelled"
+msgstr "Отменён"
