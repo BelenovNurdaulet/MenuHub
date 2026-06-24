@@ -1,4 +1,5 @@
-from .models import Table, TableRequest, TableRequestType
+from ..models import Table, TableRequest, TableRequestType
+
 
 class TableRequestService:
     @staticmethod
@@ -11,11 +12,7 @@ class TableRequestService:
         if not request_type:
             raise ValueError('Invalid or inactive request type.')
 
-        return TableRequest.objects.create(
-            table=table,
-            request_type=request_type,
-            comment=comment,
-        )
+        return TableRequest.objects.create(table=table, request_type=request_type, comment=comment)
 
     @staticmethod
     def update_status(pk: int, status: str) -> TableRequest:

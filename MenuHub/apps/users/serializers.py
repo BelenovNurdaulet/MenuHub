@@ -29,5 +29,3 @@ class UserUpdateRequest(serializers.ModelSerializer):
         fields = ['username', 'first_name', 'last_name', 'role', 'is_active']
 
 
-class DetailResponse(serializers.Serializer):
-    detail = serializers.CharField()

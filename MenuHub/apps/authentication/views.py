@@ -6,7 +6,8 @@ from rest_framework.views import APIView
 
 from MenuHub.apps.users.serializers import UserResponse
 from .jwt import REFRESH_COOKIE, clear_auth_cookies, set_auth_cookies
-from .serializers import DetailResponse, LoginRequest
+from MenuHub.serializers import DetailResponse
+from .serializers import LoginRequest
 from .services import AuthService
 
 

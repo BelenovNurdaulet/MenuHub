@@ -1,8 +1,10 @@
 from drf_spectacular.utils import OpenApiResponse, extend_schema, extend_schema_view
 from rest_framework import viewsets
 
+from MenuHub.permissions import IsAdmin
+from MenuHub.serializers import DetailResponse
 from .models import User
-from .serializers import DetailResponse, UserCreateRequest, UserResponse, UserUpdateRequest
+from .serializers import UserCreateRequest, UserResponse, UserUpdateRequest
 
 
 @extend_schema_view(
@@ -55,6 +57,7 @@ from .serializers import DetailResponse, UserCreateRequest, UserResponse, UserUp
 class UserViewSet(viewsets.ModelViewSet):
     queryset = User.objects.all().order_by('id')
     http_method_names = ['get', 'post', 'patch', 'delete']
+    permission_classes = [IsAdmin]
 
     def get_serializer_class(self):
         if self.action == 'create':

@@ -6,5 +6,3 @@ class LoginRequest(serializers.Serializer):
     password = serializers.CharField(write_only=True)
 
 
-class DetailResponse(serializers.Serializer):
-    detail = serializers.CharField()

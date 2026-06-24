@@ -1,5 +1,5 @@
 from .table import Table
-from .table_request import TableRequest
-from .table_request_type import TableRequestType
+from .request_type import TableRequestType
+from .request import TableRequest
 
-__all__ = ['Table', 'TableRequest', 'TableRequestType']
+__all__ = ['Table', 'TableRequestType', 'TableRequest']
