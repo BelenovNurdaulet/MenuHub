@@ -4,7 +4,7 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from MenuHub.apps.users.serializers import UserSerializer
+from MenuHub.apps.users.serializers import UserResponse
 from .jwt import REFRESH_COOKIE, clear_auth_cookies, set_auth_cookies
 from .serializers import DetailResponse, LoginRequest
 from .services import AuthService
@@ -23,7 +23,7 @@ class LoginView(APIView):
         ),
         request=LoginRequest,
         responses={
-            200: UserSerializer,
+            200: UserResponse,
             401: OpenApiResponse(response=DetailResponse, description='Неверный логин или пароль'),
         },
     )
@@ -34,7 +34,7 @@ class LoginView(APIView):
             user, tokens = AuthService.login(**serializer.validated_data)
         except ValueError as e:
             return Response({'detail': str(e)}, status=status.HTTP_401_UNAUTHORIZED)
-        response = Response(UserSerializer(user).data)
+        response = Response(UserResponse(user).data)
         set_auth_cookies(response, tokens)
         return response
 
@@ -77,12 +77,12 @@ class MeView(APIView):
         summary='Текущий пользователь',
         description='Возвращает данные аутентифицированного пользователя. Требует `access_token` cookie.',
         responses={
-            200: UserSerializer,
+            200: UserResponse,
             401: OpenApiResponse(response=DetailResponse, description='Не аутентифицирован'),
         },
     )
     def get(self, request):
-        return Response(UserSerializer(request.user).data)
+        return Response(UserResponse(request.user).data)
 
 
 class LogoutView(APIView):
