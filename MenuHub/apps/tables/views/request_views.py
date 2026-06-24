@@ -21,7 +21,7 @@ class TableRequestViewSet(viewsets.ViewSet):
         return [IsAuthenticated()]
 
     @extend_schema(
-        tags=['Tables'],
+        tags=['Tables - Requests'],
         summary='Список запросов от столов',
         description='Доступно только персоналу. Фильтрация: `?status=pending`.',
         parameters=[
@@ -37,9 +37,9 @@ class TableRequestViewSet(viewsets.ViewSet):
         return Response(TableRequestResponse(qs, many=True).data)
 
     @extend_schema(
-        tags=['Tables'],
+        tags=['Tables - Requests'],
         summary='Создать запрос от стола',
-        description='Публичный эндпоинт — гость отправляет запрос по токену QR-кода.',
+        description='Публичный эндпоинт - гость отправляет запрос по токену QR-кода.',
         request=TableRequestCreateRequest,
         responses={
             201: TableRequestResponse,
@@ -56,7 +56,7 @@ class TableRequestViewSet(viewsets.ViewSet):
         return Response(TableRequestResponse(table_request).data, status=status.HTTP_201_CREATED)
 
     @extend_schema(
-        tags=['Tables'],
+        tags=['Tables - Requests'],
         summary='Обновить статус запроса',
         description='Официант отмечает запрос как выполненный или отменённый.',
         request=TableRequestUpdateRequest,

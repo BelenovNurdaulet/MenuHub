@@ -20,7 +20,7 @@ class LoginView(APIView):
         description=(
             'Аутентифицирует пользователя и устанавливает '
             '**HttpOnly cookies**: `access_token` (1 час) и `refresh_token` (7 дней).\n\n'
-            'Токены **не возвращаются в теле ответа** — они передаются браузеру через cookies.'
+            'Токены **не возвращаются в теле ответа** - они передаются браузеру через cookies.'
         ),
         request=LoginRequest,
         responses={

@@ -10,12 +10,12 @@ from ..serializers import TableCreateRequest, TableResponse, TableUpdateRequest
 
 @extend_schema_view(
     list=extend_schema(
-        tags=['Tables'],
+        tags=['Tables - Management'],
         summary='Список столов',
         responses={200: TableResponse(many=True)},
     ),
     create=extend_schema(
-        tags=['Tables'],
+        tags=['Tables - Management'],
         summary='Создать стол',
         request=TableCreateRequest,
         responses={
@@ -24,7 +24,7 @@ from ..serializers import TableCreateRequest, TableResponse, TableUpdateRequest
         },
     ),
     retrieve=extend_schema(
-        tags=['Tables'],
+        tags=['Tables - Management'],
         summary='Получить стол',
         responses={
             200: TableResponse,
@@ -32,7 +32,7 @@ from ..serializers import TableCreateRequest, TableResponse, TableUpdateRequest
         },
     ),
     partial_update=extend_schema(
-        tags=['Tables'],
+        tags=['Tables - Management'],
         summary='Обновить стол',
         request=TableUpdateRequest,
         responses={
@@ -41,7 +41,7 @@ from ..serializers import TableCreateRequest, TableResponse, TableUpdateRequest
         },
     ),
     destroy=extend_schema(
-        tags=['Tables'],
+        tags=['Tables - Management'],
         summary='Удалить стол',
         responses={204: OpenApiResponse(description='Удалён')},
     ),

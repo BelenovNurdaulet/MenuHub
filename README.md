@@ -57,7 +57,7 @@ On first start, migrations run automatically and a default admin is created:
 
 All protected endpoints require an `access_token` HttpOnly cookie.
 
-1. `POST /api/auth/login/` — returns user data, sets cookies
+1. `POST /api/auth/login/` - returns user data, sets cookies
 2. Use the cookie automatically on subsequent requests
-3. `POST /api/auth/refresh/` — refreshes the access token (reads from cookie)
-4. `POST /api/auth/logout/` — clears cookies and blacklists the refresh token
+3. `POST /api/auth/refresh/` - refreshes the access token (reads from cookie)
+4. `POST /api/auth/logout/` - clears cookies and blacklists the refresh token
