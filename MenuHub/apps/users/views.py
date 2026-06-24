@@ -1,9 +1,8 @@
 from drf_spectacular.utils import OpenApiResponse, extend_schema, extend_schema_view
 from rest_framework import viewsets
 
-from MenuHub.apps.authentication.serializers import ErrorSerializer
 from .models import User
-from .serializers import UserCreateSerializer, UserSerializer
+from .serializers import DetailResponse, UserCreateRequest, UserResponse, UserUpdateRequest
 
 
 @extend_schema_view(
@@ -11,16 +10,16 @@ from .serializers import UserCreateSerializer, UserSerializer
         tags=['Users'],
         summary='Список пользователей',
         description='Возвращает список всех пользователей системы.',
-        responses={200: UserSerializer(many=True)},
+        responses={200: UserResponse(many=True)},
     ),
     create=extend_schema(
         tags=['Users'],
         summary='Создать пользователя',
         description='Создаёт нового пользователя. Пароль хэшируется автоматически.',
-        request=UserCreateSerializer,
+        request=UserCreateRequest,
         responses={
-            201: UserSerializer,
-            400: OpenApiResponse(response=ErrorSerializer, description='Ошибка валидации'),
+            201: UserResponse,
+            400: OpenApiResponse(response=DetailResponse, description='Ошибка валидации'),
         },
     ),
     retrieve=extend_schema(
@@ -28,19 +27,19 @@ from .serializers import UserCreateSerializer, UserSerializer
         summary='Получить пользователя',
         description='Возвращает данные пользователя по `id`.',
         responses={
-            200: UserSerializer,
-            404: OpenApiResponse(response=ErrorSerializer, description='Пользователь не найден'),
+            200: UserResponse,
+            404: OpenApiResponse(response=DetailResponse, description='Пользователь не найден'),
         },
     ),
     partial_update=extend_schema(
         tags=['Users'],
         summary='Обновить пользователя',
         description='Частичное обновление данных пользователя.',
-        request=UserSerializer,
+        request=UserUpdateRequest,
         responses={
-            200: UserSerializer,
-            400: OpenApiResponse(response=ErrorSerializer, description='Ошибка валидации'),
-            404: OpenApiResponse(response=ErrorSerializer, description='Пользователь не найден'),
+            200: UserResponse,
+            400: OpenApiResponse(response=DetailResponse, description='Ошибка валидации'),
+            404: OpenApiResponse(response=DetailResponse, description='Пользователь не найден'),
         },
     ),
     destroy=extend_schema(
@@ -49,7 +48,7 @@ from .serializers import UserCreateSerializer, UserSerializer
         description='Удаляет пользователя по `id`.',
         responses={
             204: OpenApiResponse(description='Пользователь удалён'),
-            404: OpenApiResponse(response=ErrorSerializer, description='Пользователь не найден'),
+            404: OpenApiResponse(response=DetailResponse, description='Пользователь не найден'),
         },
     ),
 )
@@ -59,5 +58,7 @@ class UserViewSet(viewsets.ModelViewSet):
 
     def get_serializer_class(self):
         if self.action == 'create':
-            return UserCreateSerializer
-        return UserSerializer
+            return UserCreateRequest
+        if self.action == 'partial_update':
+            return UserUpdateRequest
+        return UserResponse
