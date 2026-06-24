@@ -1,5 +1,4 @@
 from django.db import models
-from django.utils.translation import gettext_lazy as _
 
 from MenuHub.apps.tables.models.table import Table
 from MenuHub.apps.tables.models.table_request_type import TableRequestType
@@ -7,9 +6,9 @@ from MenuHub.apps.tables.models.table_request_type import TableRequestType
 
 class TableRequest(models.Model):
     class Status(models.TextChoices):
-        PENDING = 'pending', _('Pending')
-        COMPLETED = 'completed', _('Completed')
-        CANCELLED = 'cancelled', _('Cancelled')
+        PENDING = 'pending'
+        COMPLETED = 'completed'
+        CANCELLED = 'cancelled'
 
     table = models.ForeignKey(Table, on_delete=models.CASCADE, related_name='requests')
     request_type = models.ForeignKey(TableRequestType, on_delete=models.PROTECT, related_name='requests')

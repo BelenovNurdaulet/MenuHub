@@ -2,7 +2,6 @@ import secrets
 import string
 
 from django.db import models
-from django.utils.translation import gettext_lazy as _
 
 
 def generate_token():
@@ -19,4 +18,4 @@ class Table(models.Model):
     is_active = models.BooleanField(default=True)
 
     def __str__(self):
-        return f'{_("Table")} {self.number}'
+        return f'Table {self.number}'

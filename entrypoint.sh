@@ -3,7 +3,6 @@ set -e
 
 python manage.py makemigrations --noinput
 python manage.py migrate --noinput
-python manage.py compilemessages
 
 python manage.py shell -c "
 from MenuHub.apps.users.models import User
