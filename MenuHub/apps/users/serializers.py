@@ -1,0 +1,23 @@
+from rest_framework import serializers
+
+from .models import User
+
+
+class UserSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = ['id', 'username', 'first_name', 'last_name', 'role', 'is_active']
+        read_only_fields = ['id']
+
+
+class UserCreateSerializer(serializers.ModelSerializer):
+    password = serializers.CharField(write_only=True, min_length=8)
+    first_name = serializers.CharField(required=False, default='')
+    last_name = serializers.CharField(required=False, default='')
+
+    class Meta:
+        model = User
+        fields = ['username', 'password', 'first_name', 'last_name', 'role']
+
+    def create(self, validated_data):
+        return User.objects.create_user(**validated_data)

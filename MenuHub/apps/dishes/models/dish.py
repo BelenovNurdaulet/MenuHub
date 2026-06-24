@@ -1,0 +1,53 @@
+from django.db import models
+from MenuHub.apps.categories.models import Category
+
+
+class Dish(models.Model):
+    name = models.CharField(max_length=100)
+
+    description = models.TextField(
+        blank=True
+    )
+
+    categories = models.ManyToManyField(
+        Category,
+        related_name='dishes'
+    )
+
+    image = models.ImageField(
+        upload_to='dishes/',
+        blank=True,
+        null=True
+    )
+
+    price = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        null=True,
+        blank=True
+    )
+
+    calories = models.PositiveIntegerField(
+        null=True,
+        blank=True
+    )
+
+    weight = models.PositiveIntegerField(
+        null=True,
+        blank=True
+    )
+
+    is_active = models.BooleanField(
+        default=True
+    )
+
+    is_available = models.BooleanField(
+        default=True
+    )
+
+    has_variants = models.BooleanField(
+        default=False
+    )
+
+    def __str__(self):
+        return self.name
