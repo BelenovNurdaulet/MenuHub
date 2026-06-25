@@ -1,0 +1,53 @@
+from rest_framework import serializers
+
+from .models import Menu
+
+
+class MenuShortResponse(serializers.ModelSerializer):
+    class Meta:
+        model = Menu
+        fields = ['id', 'name']
+
+
+class MenuResponse(serializers.ModelSerializer):
+    is_currently_active = serializers.BooleanField(read_only=True)
+
+    class Meta:
+        model = Menu
+        fields = [
+            'id', 'name', 'description', 'image',
+            'is_active', 'start_date', 'end_date',
+            'sort_order', 'is_currently_active',
+        ]
+        read_only_fields = ['id', 'is_currently_active']
+
+
+class MenuCreateRequest(serializers.ModelSerializer):
+    class Meta:
+        model = Menu
+        fields = ['name', 'description', 'image', 'is_active', 'start_date', 'end_date', 'sort_order']
+
+    def validate(self, attrs):
+        start_date = attrs.get('start_date')
+        end_date = attrs.get('end_date')
+        if start_date and end_date and start_date > end_date:
+            raise serializers.ValidationError(
+                {'end_date': 'Дата окончания не может быть раньше даты начала.'}
+            )
+        return attrs
+
+
+class MenuUpdateRequest(serializers.ModelSerializer):
+    class Meta:
+        model = Menu
+        fields = ['name', 'description', 'image', 'is_active', 'start_date', 'end_date', 'sort_order']
+
+    def validate(self, attrs):
+        instance = self.instance
+        start_date = attrs.get('start_date', instance.start_date if instance else None)
+        end_date = attrs.get('end_date', instance.end_date if instance else None)
+        if start_date and end_date and start_date > end_date:
+            raise serializers.ValidationError(
+                {'end_date': 'Дата окончания не может быть раньше даты начала.'}
+            )
+        return attrs

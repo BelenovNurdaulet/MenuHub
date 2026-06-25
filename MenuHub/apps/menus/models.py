@@ -1,7 +1,29 @@
 from django.db import models
+from django.utils import timezone
+
 
 class Menu(models.Model):
     name = models.CharField(max_length=100)
+    description = models.TextField(blank=True)
+    image = models.ImageField(upload_to='menu_images/', blank=True, null=True)
+    is_active = models.BooleanField(default=True)
+    start_date = models.DateField(null=True, blank=True)
+    end_date = models.DateField(null=True, blank=True)
+    sort_order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ['sort_order', 'name']
 
     def __str__(self):
         return self.name
+
+    @property
+    def is_currently_active(self) -> bool:
+        if not self.is_active:
+            return False
+        today = timezone.now().date()
+        if self.start_date and today < self.start_date:
+            return False
+        if self.end_date and today > self.end_date:
+            return False
+        return True
