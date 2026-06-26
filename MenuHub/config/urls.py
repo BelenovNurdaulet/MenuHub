@@ -7,6 +7,7 @@ urlpatterns = [
     path('api/auth/', include('MenuHub.apps.authentication.urls')),
     path('api/users/', include('MenuHub.apps.users.urls')),
     path('api/menus/', include('MenuHub.apps.menus.urls')),
+    path('api/categories/', include('MenuHub.apps.categories.urls')),
     path('api/tables/', include('MenuHub.apps.tables.urls')),
     path('api/settings/', include('MenuHub.apps.settings.urls')),
 ]

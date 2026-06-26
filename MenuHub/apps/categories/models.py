@@ -9,6 +9,7 @@ class Category(models.Model):
     )
 
     is_active = models.BooleanField(default=True)
+
     menu = models.ForeignKey(
         Menu,
         on_delete=models.CASCADE,
