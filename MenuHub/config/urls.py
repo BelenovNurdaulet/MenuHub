@@ -1,3 +1,5 @@
+from django.conf import settings
+from django.conf.urls.static import static
 from django.urls import include, path
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
@@ -12,4 +14,4 @@ urlpatterns = [
     path('api/promotions/', include('MenuHub.apps.promotions.urls')),
     path('api/tables/', include('MenuHub.apps.tables.urls')),
     path('api/settings/', include('MenuHub.apps.settings.urls')),
-]
+] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
