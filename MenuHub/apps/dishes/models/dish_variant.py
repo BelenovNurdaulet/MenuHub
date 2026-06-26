@@ -20,6 +20,27 @@ class DishVariant(models.Model):
         blank=True
     )
 
+    proteins = models.DecimalField(
+        max_digits=6,
+        decimal_places=1,
+        null=True,
+        blank=True
+    )
+
+    fats = models.DecimalField(
+        max_digits=6,
+        decimal_places=1,
+        null=True,
+        blank=True
+    )
+
+    carbohydrates = models.DecimalField(
+        max_digits=6,
+        decimal_places=1,
+        null=True,
+        blank=True
+    )
+
     weight = models.PositiveIntegerField(
         null=True,
         blank=True

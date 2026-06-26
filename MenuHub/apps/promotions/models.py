@@ -1,3 +1,57 @@
 from django.db import models
+from django.utils import timezone
 
-# Create your models here.
+
+class Promotion(models.Model):
+    class DiscountType(models.TextChoices):
+        PERCENTAGE = 'percentage', 'Процент'
+        FIXED = 'fixed', 'Фиксированная цена'
+        INFO = 'info', 'Информационная'
+
+    title = models.CharField(max_length=200)
+    description = models.TextField(blank=True)
+    image = models.ImageField(upload_to='promotions/', blank=True, null=True)
+
+    discount_type = models.CharField(
+        max_length=20,
+        choices=DiscountType.choices,
+        default=DiscountType.INFO,
+    )
+    discount_value = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        null=True,
+        blank=True,
+    )
+
+    dishes = models.ManyToManyField(
+        'dishes.Dish',
+        blank=True,
+        related_name='promotions',
+    )
+    categories = models.ManyToManyField(
+        'categories.Category',
+        blank=True,
+        related_name='promotions',
+    )
+
+    start_date = models.DateField(null=True, blank=True)
+    end_date = models.DateField(null=True, blank=True)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ['-start_date', 'title']
+
+    def __str__(self):
+        return self.title
+
+    @property
+    def is_currently_active(self) -> bool:
+        if not self.is_active:
+            return False
+        today = timezone.now().date()
+        if self.start_date and today < self.start_date:
+            return False
+        if self.end_date and today > self.end_date:
+            return False
+        return True
