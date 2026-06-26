@@ -70,5 +70,10 @@ class Dish(models.Model):
         default=False
     )
 
+    sort_order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ['sort_order', 'name']
+
     def __str__(self):
         return self.name

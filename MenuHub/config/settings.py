@@ -120,9 +120,10 @@ SPECTACULAR_SETTINGS = {
     'TITLE': 'MenuHub API',
     'DESCRIPTION': (
         'REST API для системы управления рестораном.\n\n'
-        '**Аутентификация:** Bearer JWT токен.\n\n'
-        'Получите токен через `POST /api/v1/auth/login/`, '
-        'затем нажмите **Authorize** и введите: `Bearer <access_token>`.'
+        '**Аутентификация:** HttpOnly cookies.\n\n'
+        'Выполните `POST /api/auth/login/` — сервер установит cookies '
+        '`access_token` (1 час) и `refresh_token` (7 дней) автоматически.\n\n'
+        'Для обновления токена используйте `POST /api/auth/refresh/`.'
     ),
     'VERSION': '1.0.0',
     'SERVE_INCLUDE_SCHEMA': False,

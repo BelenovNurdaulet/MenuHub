@@ -39,7 +39,7 @@ class DishResponse(serializers.ModelSerializer):
         fields = [
             'id', 'name', 'description', 'image', 'categories',
             'price', *NUTRITION_FIELDS,
-            'is_active', 'is_available', 'has_variants', 'variants',
+            'is_active', 'is_available', 'has_variants', 'sort_order', 'variants',
         ]
         read_only_fields = ['id']
 
@@ -50,7 +50,7 @@ class DishCreateRequest(serializers.ModelSerializer):
         fields = [
             'name', 'description', 'image', 'categories',
             'price', *NUTRITION_FIELDS,
-            'is_active', 'is_available', 'has_variants',
+            'is_active', 'is_available', 'has_variants', 'sort_order',
         ]
 
 
@@ -60,5 +60,5 @@ class DishUpdateRequest(serializers.ModelSerializer):
         fields = [
             'name', 'description', 'image', 'categories',
             'price', *NUTRITION_FIELDS,
-            'is_active', 'is_available', 'has_variants',
+            'is_active', 'is_available', 'has_variants', 'sort_order',
         ]

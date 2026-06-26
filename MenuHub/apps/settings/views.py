@@ -22,7 +22,7 @@ class SettingsView(APIView):
         responses={200: SettingsResponse},
     )
     def get(self, request):
-        settings = Settings.objects.first()
+        settings, _ = Settings.objects.get_or_create(pk=1)
         return Response(SettingsResponse(settings).data)
 
     @extend_schema(
@@ -35,8 +35,8 @@ class SettingsView(APIView):
         },
     )
     def patch(self, request):
-        settings = Settings.objects.first()
+        settings, _ = Settings.objects.get_or_create(pk=1)
         serializer = SettingsUpdateRequest(settings, data=request.data, partial=True)
         serializer.is_valid(raise_exception=True)
         serializer.save()
-        return Response(SettingsResponse(settings).data)
+        return Response(SettingsResponse(serializer.instance).data)
