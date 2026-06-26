@@ -3,8 +3,14 @@ from django.utils import timezone
 
 
 class Menu(models.Model):
-    name = models.CharField(max_length=100)
-    description = models.TextField(blank=True)
+    name_ru = models.CharField(max_length=100)
+    name_kz = models.CharField(max_length=100, blank=True)
+    name_en = models.CharField(max_length=100, blank=True)
+
+    description_ru = models.TextField(blank=True)
+    description_kz = models.TextField(blank=True)
+    description_en = models.TextField(blank=True)
+
     image = models.ImageField(upload_to='menu_images/', blank=True, null=True)
     is_active = models.BooleanField(default=True)
     start_date = models.DateField(null=True, blank=True)
@@ -12,10 +18,10 @@ class Menu(models.Model):
     sort_order = models.PositiveIntegerField(default=0)
 
     class Meta:
-        ordering = ['sort_order', 'name']
+        ordering = ['sort_order', 'name_ru']
 
     def __str__(self):
-        return self.name
+        return self.name_ru
 
     @property
     def is_currently_active(self) -> bool:

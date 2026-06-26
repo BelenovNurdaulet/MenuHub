@@ -3,77 +3,45 @@ from MenuHub.apps.categories.models import Category
 
 
 class Dish(models.Model):
-    name = models.CharField(max_length=100)
+    name_ru = models.CharField(max_length=100)
+    name_kz = models.CharField(max_length=100, blank=True)
+    name_en = models.CharField(max_length=100, blank=True)
 
-    description = models.TextField(
-        blank=True
-    )
+    description_ru = models.TextField(blank=True)
+    description_kz = models.TextField(blank=True)
+    description_en = models.TextField(blank=True)
 
     categories = models.ManyToManyField(
         Category,
-        related_name='dishes'
+        related_name='dishes',
     )
 
     image = models.ImageField(
         upload_to='dishes/',
         blank=True,
-        null=True
+        null=True,
     )
 
     price = models.DecimalField(
         max_digits=10,
         decimal_places=2,
         null=True,
-        blank=True
+        blank=True,
     )
 
-    calories = models.PositiveIntegerField(
-        null=True,
-        blank=True
-    )
+    calories = models.PositiveIntegerField(null=True, blank=True)
+    proteins = models.DecimalField(max_digits=6, decimal_places=1, null=True, blank=True)
+    fats = models.DecimalField(max_digits=6, decimal_places=1, null=True, blank=True)
+    carbohydrates = models.DecimalField(max_digits=6, decimal_places=1, null=True, blank=True)
+    weight = models.PositiveIntegerField(null=True, blank=True)
 
-    proteins = models.DecimalField(
-        max_digits=6,
-        decimal_places=1,
-        null=True,
-        blank=True
-    )
-
-    fats = models.DecimalField(
-        max_digits=6,
-        decimal_places=1,
-        null=True,
-        blank=True
-    )
-
-    carbohydrates = models.DecimalField(
-        max_digits=6,
-        decimal_places=1,
-        null=True,
-        blank=True
-    )
-
-    weight = models.PositiveIntegerField(
-        null=True,
-        blank=True
-    )
-
-    is_active = models.BooleanField(
-        default=True
-    )
-
-    is_available = models.BooleanField(
-        default=True
-    )
-
-    has_variants = models.BooleanField(
-        default=False
-    )
-
+    is_active = models.BooleanField(default=True)
+    is_available = models.BooleanField(default=True)
+    has_variants = models.BooleanField(default=False)
     sort_order = models.PositiveIntegerField(default=0)
 
     class Meta:
-        ordering = ['sort_order', 'name']
+        ordering = ['sort_order', 'name_ru']
 
     def __str__(self):
-        return self.name
+        return self.name_ru

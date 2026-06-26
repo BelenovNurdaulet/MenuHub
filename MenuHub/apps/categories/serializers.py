@@ -3,11 +3,13 @@ from rest_framework import serializers
 from .models import Category
 from MenuHub.apps.menus.serializers import MenuShortResponse
 
+LANG_FIELDS = ['name_ru', 'name_kz', 'name_en']
+
 
 class CategoryShortResponse(serializers.ModelSerializer):
     class Meta:
         model = Category
-        fields = ['id', 'name']
+        fields = ['id', *LANG_FIELDS]
 
 
 class CategoryResponse(serializers.ModelSerializer):
@@ -15,17 +17,17 @@ class CategoryResponse(serializers.ModelSerializer):
 
     class Meta:
         model = Category
-        fields = ['id', 'name', 'is_active', 'menu']
+        fields = ['id', *LANG_FIELDS, 'is_active', 'menu']
         read_only_fields = ['id']
 
 
 class CategoryCreateRequest(serializers.ModelSerializer):
     class Meta:
         model = Category
-        fields = ['name', 'is_active', 'menu']
+        fields = [*LANG_FIELDS, 'is_active', 'menu']
 
 
 class CategoryUpdateRequest(serializers.ModelSerializer):
     class Meta:
         model = Category
-        fields = ['name', 'is_active', 'menu']
+        fields = [*LANG_FIELDS, 'is_active', 'menu']

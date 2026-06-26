@@ -2,11 +2,14 @@ from rest_framework import serializers
 
 from .models import Menu
 
+LANG_FIELDS = ['name_ru', 'name_kz', 'name_en']
+DESCRIPTION_LANG_FIELDS = ['description_ru', 'description_kz', 'description_en']
+
 
 class MenuShortResponse(serializers.ModelSerializer):
     class Meta:
         model = Menu
-        fields = ['id', 'name']
+        fields = ['id', *LANG_FIELDS]
 
 
 class MenuResponse(serializers.ModelSerializer):
@@ -15,8 +18,8 @@ class MenuResponse(serializers.ModelSerializer):
     class Meta:
         model = Menu
         fields = [
-            'id', 'name', 'description', 'image',
-            'is_active', 'start_date', 'end_date',
+            'id', *LANG_FIELDS, *DESCRIPTION_LANG_FIELDS,
+            'image', 'is_active', 'start_date', 'end_date',
             'sort_order', 'is_currently_active',
         ]
         read_only_fields = ['id', 'is_currently_active']
@@ -25,7 +28,10 @@ class MenuResponse(serializers.ModelSerializer):
 class MenuCreateRequest(serializers.ModelSerializer):
     class Meta:
         model = Menu
-        fields = ['name', 'description', 'image', 'is_active', 'start_date', 'end_date', 'sort_order']
+        fields = [
+            *LANG_FIELDS, *DESCRIPTION_LANG_FIELDS,
+            'image', 'is_active', 'start_date', 'end_date', 'sort_order',
+        ]
 
     def validate(self, attrs):
         start_date = attrs.get('start_date')
@@ -40,7 +46,10 @@ class MenuCreateRequest(serializers.ModelSerializer):
 class MenuUpdateRequest(serializers.ModelSerializer):
     class Meta:
         model = Menu
-        fields = ['name', 'description', 'image', 'is_active', 'start_date', 'end_date', 'sort_order']
+        fields = [
+            *LANG_FIELDS, *DESCRIPTION_LANG_FIELDS,
+            'image', 'is_active', 'start_date', 'end_date', 'sort_order',
+        ]
 
     def validate(self, attrs):
         instance = self.instance

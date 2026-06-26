@@ -4,6 +4,9 @@ from MenuHub.apps.categories.serializers import CategoryShortResponse
 from MenuHub.apps.dishes.serializers import DishShortResponse
 from .models import Promotion
 
+TITLE_LANG_FIELDS = ['title_ru', 'title_kz', 'title_en']
+DESCRIPTION_LANG_FIELDS = ['description_ru', 'description_kz', 'description_en']
+
 
 class PromotionResponse(serializers.ModelSerializer):
     dishes = DishShortResponse(many=True, read_only=True)
@@ -13,8 +16,8 @@ class PromotionResponse(serializers.ModelSerializer):
     class Meta:
         model = Promotion
         fields = [
-            'id', 'title', 'description', 'image',
-            'discount_type', 'discount_value',
+            'id', *TITLE_LANG_FIELDS, *DESCRIPTION_LANG_FIELDS,
+            'image', 'discount_type', 'discount_value',
             'dishes', 'categories',
             'start_date', 'end_date', 'is_active', 'is_currently_active',
         ]
@@ -25,8 +28,8 @@ class PromotionCreateRequest(serializers.ModelSerializer):
     class Meta:
         model = Promotion
         fields = [
-            'title', 'description', 'image',
-            'discount_type', 'discount_value',
+            *TITLE_LANG_FIELDS, *DESCRIPTION_LANG_FIELDS,
+            'image', 'discount_type', 'discount_value',
             'dishes', 'categories',
             'start_date', 'end_date', 'is_active',
         ]
@@ -51,8 +54,8 @@ class PromotionUpdateRequest(serializers.ModelSerializer):
     class Meta:
         model = Promotion
         fields = [
-            'title', 'description', 'image',
-            'discount_type', 'discount_value',
+            *TITLE_LANG_FIELDS, *DESCRIPTION_LANG_FIELDS,
+            'image', 'discount_type', 'discount_value',
             'dishes', 'categories',
             'start_date', 'end_date', 'is_active',
         ]
