@@ -29,3 +29,7 @@ class UserUpdateRequest(serializers.ModelSerializer):
         fields = ['username', 'first_name', 'last_name', 'role', 'is_active']
 
 
+class SetPasswordRequest(serializers.Serializer):
+    password = serializers.CharField(min_length=8, write_only=True)
+
+

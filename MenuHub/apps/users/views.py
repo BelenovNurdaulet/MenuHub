@@ -1,10 +1,12 @@
 from drf_spectacular.utils import OpenApiResponse, extend_schema, extend_schema_view
-from rest_framework import viewsets
+from rest_framework import status, viewsets
+from rest_framework.decorators import action
+from rest_framework.response import Response
 
 from MenuHub.permissions import IsAdmin
 from MenuHub.serializers import DetailResponse
 from .models import User
-from .serializers import UserCreateRequest, UserResponse, UserUpdateRequest
+from .serializers import SetPasswordRequest, UserCreateRequest, UserResponse, UserUpdateRequest
 
 
 @extend_schema_view(
@@ -64,4 +66,24 @@ class UserViewSet(viewsets.ModelViewSet):
             return UserCreateRequest
         if self.action == 'partial_update':
             return UserUpdateRequest
+        if self.action == 'set_password':
+            return SetPasswordRequest
         return UserResponse
+
+    @extend_schema(
+        tags=['Users'],
+        summary='Сменить пароль пользователя',
+        request=SetPasswordRequest,
+        responses={
+            204: OpenApiResponse(description='Пароль изменён'),
+            404: OpenApiResponse(response=DetailResponse, description='Пользователь не найден'),
+        },
+    )
+    @action(detail=True, methods=['post'], url_path='set-password')
+    def set_password(self, request, pk=None):
+        user = self.get_object()
+        serializer = SetPasswordRequest(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        user.set_password(serializer.validated_data['password'])
+        user.save(update_fields=['password'])
+        return Response(status=status.HTTP_204_NO_CONTENT)

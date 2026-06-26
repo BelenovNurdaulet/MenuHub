@@ -1,21 +1,29 @@
 import secrets
 import string
 
-from django.db import models
+from django.db import IntegrityError, models, transaction
 
 
 def generate_token():
     alphabet = string.ascii_uppercase + string.digits
-    while True:
-        token = ''.join(secrets.choice(alphabet) for _ in range(8))
-        if not Table.objects.filter(token=token).exists():
-            return token
+    return ''.join(secrets.choice(alphabet) for _ in range(8))
 
 
 class Table(models.Model):
     number = models.PositiveIntegerField(unique=True)
     token = models.CharField(max_length=8, unique=True, default=generate_token)
     is_active = models.BooleanField(default=True)
+
+    def save(self, *args, **kwargs):
+        for _ in range(10):
+            try:
+                with transaction.atomic():
+                    super().save(*args, **kwargs)
+                return
+            except IntegrityError as exc:
+                if self.pk or 'token' not in str(exc):
+                    raise
+                self.token = generate_token()
 
     def __str__(self):
         return f'Table {self.number}'
