@@ -1,7 +1,7 @@
 from drf_spectacular.utils import OpenApiParameter, OpenApiResponse, extend_schema, extend_schema_view
 
-from MenuHub.serializers import DetailResponse
-from .serializers import MenuCreateRequest, MenuResponse, MenuUpdateRequest
+from MenuHub.core.serializers import DetailResponse
+from .serializers import MenuCreateRequest, MenuListResponse, MenuResponse, MenuUpdateRequest
 
 menu_schema = extend_schema_view(
     list=extend_schema(
@@ -16,6 +16,7 @@ menu_schema = extend_schema_view(
             OpenApiParameter('page', int, description='Номер страницы', required=False),
             OpenApiParameter('pageSize', int, description='Элементов на странице (макс. 100)', required=False),
         ],
+        responses={200: MenuListResponse(many=True)},
     ),
     create=extend_schema(
         tags=['Menus'],

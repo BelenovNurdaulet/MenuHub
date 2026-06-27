@@ -1,8 +1,8 @@
 from rest_framework import viewsets
 from rest_framework.permissions import AllowAny
 
-from MenuHub.pagination import StandardPagination
-from MenuHub.permissions import IsAdmin
+from MenuHub.core.pagination import StandardPagination
+from MenuHub.core.permissions import IsAdmin
 from ..models import TableRequestType
 from ..schemas import request_type_schema
 from ..serializers import (

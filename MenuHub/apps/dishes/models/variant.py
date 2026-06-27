@@ -2,7 +2,7 @@ from django.db import models
 
 from MenuHub.core.models import TimeStampedModel
 from .dish import Dish
-from .dish_tag import Tag
+from .tag import Tag
 
 
 class DishVariant(TimeStampedModel):

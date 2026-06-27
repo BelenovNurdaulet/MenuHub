@@ -2,7 +2,7 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from MenuHub.permissions import IsAdmin
+from MenuHub.core.permissions import IsAdmin
 from .models import Settings
 from .schemas import get_schema, patch_schema
 from .serializers import SettingsResponse, SettingsUpdateRequest

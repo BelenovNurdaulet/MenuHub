@@ -2,8 +2,8 @@ from rest_framework import viewsets
 from rest_framework.filters import SearchFilter
 from rest_framework.permissions import AllowAny
 
-from MenuHub.pagination import StandardPagination
-from MenuHub.permissions import IsAdmin
+from MenuHub.core.pagination import StandardPagination
+from MenuHub.core.permissions import IsAdmin
 from .models import Promotion
 from .schemas import promotion_schema
 from .serializers import PromotionCreateRequest, PromotionListResponse, PromotionResponse, PromotionUpdateRequest

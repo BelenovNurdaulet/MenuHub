@@ -1,7 +1,7 @@
 from django.db import models
 
-from .request_type import TableRequestType
 from .table import Table
+from .table_request_type import TableRequestType
 
 
 class TableRequest(models.Model):

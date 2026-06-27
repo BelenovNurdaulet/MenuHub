@@ -2,7 +2,7 @@ from rest_framework import status, viewsets
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 
-from MenuHub.pagination import StandardPagination
+from MenuHub.core.pagination import StandardPagination
 from ..models import TableRequest
 from ..schemas import create_schema, list_schema, partial_update_schema
 from ..serializers import (

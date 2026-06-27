@@ -1,3 +1,3 @@
-from .request_service import TableRequestService
+from .request import TableRequestService
 
 __all__ = ['TableRequestService']

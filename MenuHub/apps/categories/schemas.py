@@ -1,6 +1,6 @@
 from drf_spectacular.utils import OpenApiParameter, OpenApiResponse, extend_schema, extend_schema_view
 
-from MenuHub.serializers import DetailResponse
+from MenuHub.core.serializers import DetailResponse
 from .serializers import CategoryCreateRequest, CategoryListResponse, CategoryResponse, CategoryUpdateRequest
 
 category_schema = extend_schema_view(

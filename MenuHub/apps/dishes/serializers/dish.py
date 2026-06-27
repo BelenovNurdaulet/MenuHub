@@ -2,7 +2,7 @@ from rest_framework import serializers
 
 from MenuHub.apps.categories.serializers import CategoryShortResponse
 from ..models import Dish, Tag
-from .dish_variant import DishVariantResponse
+from .variant import DishVariantResponse
 
 NAME_LANG_FIELDS = ['name_ru', 'name_kz', 'name_en']
 DESCRIPTION_LANG_FIELDS = ['description_ru', 'description_kz', 'description_en']

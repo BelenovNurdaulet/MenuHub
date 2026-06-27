@@ -1,6 +1,6 @@
 from drf_spectacular.utils import OpenApiParameter, OpenApiResponse, extend_schema, extend_schema_view
 
-from MenuHub.serializers import DetailResponse
+from MenuHub.core.serializers import DetailResponse
 from .serializers import PromotionCreateRequest, PromotionListResponse, PromotionResponse, PromotionUpdateRequest
 
 promotion_schema = extend_schema_view(
