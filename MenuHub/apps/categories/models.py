@@ -1,9 +1,10 @@
 from django.db import models
 
 from MenuHub.apps.menus.models import Menu
+from MenuHub.core.models import TimeStampedModel
 
 
-class Category(models.Model):
+class Category(TimeStampedModel):
     name_ru = models.CharField(max_length=100)
     name_kz = models.CharField(max_length=100, blank=True)
     name_en = models.CharField(max_length=100, blank=True)

@@ -12,13 +12,22 @@ class CategoryShortResponse(serializers.ModelSerializer):
         fields = ['id', *LANG_FIELDS]
 
 
-class CategoryResponse(serializers.ModelSerializer):
+class CategoryListResponse(serializers.ModelSerializer):
     menu = MenuShortResponse(read_only=True)
 
     class Meta:
         model = Category
         fields = ['id', *LANG_FIELDS, 'is_active', 'menu']
         read_only_fields = ['id']
+
+
+class CategoryResponse(serializers.ModelSerializer):
+    menu = MenuShortResponse(read_only=True)
+
+    class Meta:
+        model = Category
+        fields = ['id', *LANG_FIELDS, 'is_active', 'menu', 'created_at', 'updated_at']
+        read_only_fields = ['id', 'created_at', 'updated_at']
 
 
 class CategoryCreateRequest(serializers.ModelSerializer):

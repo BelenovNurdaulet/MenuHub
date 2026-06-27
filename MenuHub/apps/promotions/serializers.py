@@ -8,7 +8,7 @@ TITLE_LANG_FIELDS = ['title_ru', 'title_kz', 'title_en']
 DESCRIPTION_LANG_FIELDS = ['description_ru', 'description_kz', 'description_en']
 
 
-class PromotionResponse(serializers.ModelSerializer):
+class PromotionListResponse(serializers.ModelSerializer):
     dishes = DishShortResponse(many=True, read_only=True)
     categories = CategoryShortResponse(many=True, read_only=True)
     is_currently_active = serializers.BooleanField(read_only=True)
@@ -22,6 +22,23 @@ class PromotionResponse(serializers.ModelSerializer):
             'start_date', 'end_date', 'is_active', 'is_currently_active',
         ]
         read_only_fields = ['id', 'is_currently_active']
+
+
+class PromotionResponse(serializers.ModelSerializer):
+    dishes = DishShortResponse(many=True, read_only=True)
+    categories = CategoryShortResponse(many=True, read_only=True)
+    is_currently_active = serializers.BooleanField(read_only=True)
+
+    class Meta:
+        model = Promotion
+        fields = [
+            'id', *TITLE_LANG_FIELDS, *DESCRIPTION_LANG_FIELDS,
+            'image', 'discount_type', 'discount_value',
+            'dishes', 'categories',
+            'start_date', 'end_date', 'is_active', 'is_currently_active',
+            'created_at', 'updated_at',
+        ]
+        read_only_fields = ['id', 'is_currently_active', 'created_at', 'updated_at']
 
 
 class PromotionCreateRequest(serializers.ModelSerializer):

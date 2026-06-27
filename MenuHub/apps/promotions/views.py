@@ -1,16 +1,24 @@
 from rest_framework import viewsets
+from rest_framework.filters import SearchFilter
 from rest_framework.permissions import AllowAny
 
+from MenuHub.pagination import StandardPagination
 from MenuHub.permissions import IsAdmin
 from .models import Promotion
 from .schemas import promotion_schema
-from .serializers import PromotionCreateRequest, PromotionResponse, PromotionUpdateRequest
+from .serializers import PromotionCreateRequest, PromotionListResponse, PromotionResponse, PromotionUpdateRequest
 
 
 @promotion_schema
 class PromotionViewSet(viewsets.ModelViewSet):
     queryset = Promotion.objects.prefetch_related('dishes', 'categories').all()
     http_method_names = ['get', 'post', 'patch', 'delete']
+    pagination_class = StandardPagination
+    filter_backends = [SearchFilter]
+    search_fields = [
+        'title_ru', 'title_kz', 'title_en',
+        'description_ru', 'description_kz', 'description_en',
+    ]
 
     def get_permissions(self):
         if self.action in ('create', 'partial_update', 'destroy'):
@@ -18,6 +26,8 @@ class PromotionViewSet(viewsets.ModelViewSet):
         return [AllowAny()]
 
     def get_serializer_class(self):
+        if self.action == 'list':
+            return PromotionListResponse
         if self.action == 'create':
             return PromotionCreateRequest
         if self.action == 'partial_update':

@@ -12,7 +12,7 @@ class MenuShortResponse(serializers.ModelSerializer):
         fields = ['id', *LANG_FIELDS]
 
 
-class MenuResponse(serializers.ModelSerializer):
+class MenuListResponse(serializers.ModelSerializer):
     is_currently_active = serializers.BooleanField(read_only=True)
 
     class Meta:
@@ -23,6 +23,20 @@ class MenuResponse(serializers.ModelSerializer):
             'sort_order', 'is_currently_active',
         ]
         read_only_fields = ['id', 'is_currently_active']
+
+
+class MenuResponse(serializers.ModelSerializer):
+    is_currently_active = serializers.BooleanField(read_only=True)
+
+    class Meta:
+        model = Menu
+        fields = [
+            'id', *LANG_FIELDS, *DESCRIPTION_LANG_FIELDS,
+            'image', 'is_active', 'start_date', 'end_date',
+            'sort_order', 'is_currently_active',
+            'created_at', 'updated_at',
+        ]
+        read_only_fields = ['id', 'is_currently_active', 'created_at', 'updated_at']
 
 
 class MenuCreateRequest(serializers.ModelSerializer):

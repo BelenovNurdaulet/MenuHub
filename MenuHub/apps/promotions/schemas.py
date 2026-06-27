@@ -1,13 +1,22 @@
-from drf_spectacular.utils import OpenApiResponse, extend_schema, extend_schema_view
+from drf_spectacular.utils import OpenApiParameter, OpenApiResponse, extend_schema, extend_schema_view
 
 from MenuHub.serializers import DetailResponse
-from .serializers import PromotionCreateRequest, PromotionResponse, PromotionUpdateRequest
+from .serializers import PromotionCreateRequest, PromotionListResponse, PromotionResponse, PromotionUpdateRequest
 
 promotion_schema = extend_schema_view(
     list=extend_schema(
         tags=['Promotions'],
         summary='Список акций',
-        responses={200: PromotionResponse(many=True)},
+        parameters=[
+            OpenApiParameter(
+                'search', str,
+                description='Поиск по заголовку и описанию (ru / kz / en)',
+                required=False,
+            ),
+            OpenApiParameter('page', int, description='Номер страницы', required=False),
+            OpenApiParameter('pageSize', int, description='Элементов на странице (макс. 100)', required=False),
+        ],
+        responses={200: PromotionListResponse(many=True)},
     ),
     create=extend_schema(
         tags=['Promotions'],

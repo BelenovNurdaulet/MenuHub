@@ -1,13 +1,22 @@
-from drf_spectacular.utils import OpenApiResponse, extend_schema, extend_schema_view
+from drf_spectacular.utils import OpenApiParameter, OpenApiResponse, extend_schema, extend_schema_view
 
 from MenuHub.serializers import DetailResponse
-from .serializers import CategoryCreateRequest, CategoryResponse, CategoryUpdateRequest
+from .serializers import CategoryCreateRequest, CategoryListResponse, CategoryResponse, CategoryUpdateRequest
 
 category_schema = extend_schema_view(
     list=extend_schema(
         tags=['Categories'],
         summary='Список категорий',
-        responses={200: CategoryResponse(many=True)},
+        parameters=[
+            OpenApiParameter(
+                'search', str,
+                description='Поиск по названию (ru / kz / en)',
+                required=False,
+            ),
+            OpenApiParameter('page', int, description='Номер страницы', required=False),
+            OpenApiParameter('pageSize', int, description='Элементов на странице (макс. 100)', required=False),
+        ],
+        responses={200: CategoryListResponse(many=True)},
     ),
     create=extend_schema(
         tags=['Categories'],

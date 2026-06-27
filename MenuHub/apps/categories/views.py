@@ -1,16 +1,21 @@
 from rest_framework import viewsets
+from rest_framework.filters import SearchFilter
 from rest_framework.permissions import AllowAny
 
+from MenuHub.pagination import StandardPagination
 from MenuHub.permissions import IsAdmin
 from .models import Category
 from .schemas import category_schema
-from .serializers import CategoryCreateRequest, CategoryResponse, CategoryUpdateRequest
+from .serializers import CategoryCreateRequest, CategoryListResponse, CategoryResponse, CategoryUpdateRequest
 
 
 @category_schema
 class CategoryViewSet(viewsets.ModelViewSet):
     queryset = Category.objects.select_related('menu').all()
     http_method_names = ['get', 'post', 'patch', 'delete']
+    pagination_class = StandardPagination
+    filter_backends = [SearchFilter]
+    search_fields = ['name_ru', 'name_kz', 'name_en']
 
     def get_permissions(self):
         if self.action in ('create', 'partial_update', 'destroy'):
@@ -18,6 +23,8 @@ class CategoryViewSet(viewsets.ModelViewSet):
         return [AllowAny()]
 
     def get_serializer_class(self):
+        if self.action == 'list':
+            return CategoryListResponse
         if self.action == 'create':
             return CategoryCreateRequest
         if self.action == 'partial_update':

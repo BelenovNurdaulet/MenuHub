@@ -1,8 +1,10 @@
 from django.db import models
 from django.utils import timezone
 
+from MenuHub.core.models import TimeStampedModel
 
-class Menu(models.Model):
+
+class Menu(TimeStampedModel):
     name_ru = models.CharField(max_length=100)
     name_kz = models.CharField(max_length=100, blank=True)
     name_en = models.CharField(max_length=100, blank=True)
