@@ -5,13 +5,13 @@ from .serializers import SettingsResponse, SettingsUpdateRequest
 
 get_schema = extend_schema(
     tags=['Settings'],
-    summary='Настройки языков меню',
+    summary='Получить настройки',
     responses={200: SettingsResponse},
 )
 
 patch_schema = extend_schema(
     tags=['Settings'],
-    summary='Обновить настройки языков',
+    summary='Обновить настройки',
     request=SettingsUpdateRequest,
     responses={
         200: SettingsResponse,

@@ -1,3 +1,4 @@
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 
 
@@ -5,8 +6,12 @@ class Settings(models.Model):
     is_russian_enabled = models.BooleanField(default=True)
     is_kazakh_enabled = models.BooleanField(default=True)
     is_english_enabled = models.BooleanField(default=False)
-
-    service_charge_percent = models.DecimalField(...)
+    service_charge_percent = models.DecimalField(
+        max_digits=5,
+        decimal_places=2,
+        default=0,
+        validators=[MinValueValidator(0), MaxValueValidator(100)],
+    )
 
     class Meta:
         verbose_name = 'Settings'
