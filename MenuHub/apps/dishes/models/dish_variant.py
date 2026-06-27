@@ -1,9 +1,11 @@
 from django.db import models
 
+from MenuHub.core.models import TimeStampedModel
 from .dish import Dish
+from .dish_tag import Tag
 
 
-class DishVariant(models.Model):
+class DishVariant(TimeStampedModel):
     dish = models.ForeignKey(
         Dish,
         on_delete=models.CASCADE,
@@ -21,6 +23,12 @@ class DishVariant(models.Model):
     fats = models.DecimalField(max_digits=6, decimal_places=1, null=True, blank=True)
     carbohydrates = models.DecimalField(max_digits=6, decimal_places=1, null=True, blank=True)
     weight = models.PositiveIntegerField(null=True, blank=True)
+
+    tags = models.ManyToManyField(
+        Tag,
+        related_name='dish_variants',
+        blank=True,
+    )
 
     is_available = models.BooleanField(default=True)
     sort_order = models.PositiveIntegerField(default=0)

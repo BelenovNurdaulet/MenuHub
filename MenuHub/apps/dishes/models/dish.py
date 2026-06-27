@@ -1,9 +1,11 @@
 from django.db import models
 
 from MenuHub.apps.categories.models import Category
+from MenuHub.core.models import TimeStampedModel
+from .dish_tag import Tag
 
 
-class Dish(models.Model):
+class Dish(TimeStampedModel):
     name_ru = models.CharField(max_length=100)
     name_kz = models.CharField(max_length=100, blank=True)
     name_en = models.CharField(max_length=100, blank=True)
@@ -15,6 +17,12 @@ class Dish(models.Model):
     categories = models.ManyToManyField(
         Category,
         related_name='dishes',
+    )
+
+    tags = models.ManyToManyField(
+        Tag,
+        related_name='dishes',
+        blank=True,
     )
 
     image = models.ImageField(
