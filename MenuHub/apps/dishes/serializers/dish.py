@@ -1,51 +1,12 @@
 from rest_framework import serializers
 
 from MenuHub.apps.categories.serializers import CategoryShortResponse
-from .models import Dish, DishVariant, Tag
+from ..models import Dish, Tag
+from .dish_variant import DishVariantResponse
 
 NAME_LANG_FIELDS = ['name_ru', 'name_kz', 'name_en']
 DESCRIPTION_LANG_FIELDS = ['description_ru', 'description_kz', 'description_en']
 NUTRITION_FIELDS = ['calories', 'proteins', 'fats', 'carbohydrates', 'weight']
-
-
-class TagResponse(serializers.ModelSerializer):
-    class Meta:
-        model = Tag
-        fields = ['slug']
-
-
-class DishVariantResponse(serializers.ModelSerializer):
-    tags = serializers.SlugRelatedField(many=True, slug_field='slug', read_only=True)
-
-    class Meta:
-        model = DishVariant
-        fields = ['id', *NAME_LANG_FIELDS, 'price', *NUTRITION_FIELDS, 'tags', 'is_available', 'sort_order']
-
-
-class DishVariantCreateRequest(serializers.ModelSerializer):
-    tags = serializers.SlugRelatedField(
-        many=True,
-        slug_field='slug',
-        queryset=Tag.objects.all(),
-        required=False,
-    )
-
-    class Meta:
-        model = DishVariant
-        fields = ['dish', *NAME_LANG_FIELDS, 'price', *NUTRITION_FIELDS, 'tags', 'is_available', 'sort_order']
-
-
-class DishVariantUpdateRequest(serializers.ModelSerializer):
-    tags = serializers.SlugRelatedField(
-        many=True,
-        slug_field='slug',
-        queryset=Tag.objects.all(),
-        required=False,
-    )
-
-    class Meta:
-        model = DishVariant
-        fields = [*NAME_LANG_FIELDS, 'price', *NUTRITION_FIELDS, 'tags', 'is_available', 'sort_order']
 
 
 class DishShortResponse(serializers.ModelSerializer):
