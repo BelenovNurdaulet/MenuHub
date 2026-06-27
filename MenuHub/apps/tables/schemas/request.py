@@ -8,7 +8,7 @@ from ..serializers import (
 )
 
 list_schema = extend_schema(
-    tags=['Tables Requests'],
+    tags=['Table Requests'],
     summary='Список запросов от столов',
     description='Доступно только персоналу. Фильтрация: `?status=pending`.',
     parameters=[
@@ -20,7 +20,7 @@ list_schema = extend_schema(
 )
 
 create_schema = extend_schema(
-    tags=['Tables Requests'],
+    tags=['Table Requests'],
     summary='Создать запрос от стола',
     description='Публичный эндпоинт - гость отправляет запрос по токену QR-кода.',
     request=TableRequestCreateRequest,
@@ -31,7 +31,7 @@ create_schema = extend_schema(
 )
 
 partial_update_schema = extend_schema(
-    tags=['Tables Requests'],
+    tags=['Table Requests'],
     summary='Обновить статус запроса',
     description='Официант отмечает запрос как выполненный или отменённый.',
     request=TableRequestUpdateRequest,
