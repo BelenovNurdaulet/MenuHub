@@ -8,6 +8,7 @@ category_schema = extend_schema_view(
         tags=['Categories'],
         summary='Список категорий',
         parameters=[
+            OpenApiParameter('lang', str, description='Язык ответа', required=False, enum=['ru', 'kz', 'en']),
             OpenApiParameter(
                 'search', str,
                 description='Поиск по названию (ru / kz / en)',

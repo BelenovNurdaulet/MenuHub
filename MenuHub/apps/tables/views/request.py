@@ -3,6 +3,7 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 
 from MenuHub.core.http.pagination import StandardPagination
+from MenuHub.core.i18n.lang import get_lang
 from ..models import TableRequest
 from ..schemas import create_schema, list_schema, partial_update_schema
 from ..serializers import (
@@ -15,6 +16,11 @@ from ..services import TableRequestService
 
 class TableRequestViewSet(viewsets.GenericViewSet):
     pagination_class = StandardPagination
+
+    def get_serializer_context(self):
+        ctx = super().get_serializer_context()
+        ctx['lang'] = get_lang(self.request)
+        return ctx
 
     def get_permissions(self):
         if self.action == 'create':

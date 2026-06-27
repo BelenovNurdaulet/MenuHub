@@ -12,6 +12,7 @@ list_schema = extend_schema(
     summary='Список запросов от столов',
     description='Доступно только персоналу. Фильтрация: `?status=pending`.',
     parameters=[
+        OpenApiParameter('lang', str, description='Язык ответа', required=False, enum=['ru', 'kz', 'en']),
         OpenApiParameter('status', str, description='pending / completed / cancelled', required=False),
         OpenApiParameter('page', int, description='Номер страницы', required=False),
         OpenApiParameter('pageSize', int, description='Элементов на странице (макс. 100)', required=False),

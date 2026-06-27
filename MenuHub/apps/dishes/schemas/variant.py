@@ -11,6 +11,7 @@ dish_variant_schema = extend_schema_view(
         tags=['Dish Variants'],
         summary='Список вариантов блюд',
         parameters=[
+            OpenApiParameter('lang', str, description='Язык ответа', required=False, enum=['ru', 'kz', 'en']),
             OpenApiParameter(name='dish', description='Фильтр по ID блюда', required=False, type=int),
             OpenApiParameter(
                 'tag', str,

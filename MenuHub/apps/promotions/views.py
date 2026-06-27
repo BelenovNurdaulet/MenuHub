@@ -4,6 +4,7 @@ from rest_framework.permissions import AllowAny
 
 from MenuHub.core.http.pagination import StandardPagination
 from MenuHub.core.http.permissions import IsAdmin
+from MenuHub.core.i18n.lang import get_lang
 from .models import Promotion
 from .schemas import promotion_schema
 from .serializers import PromotionCreateRequest, PromotionListResponse, PromotionResponse, PromotionUpdateRequest
@@ -19,6 +20,11 @@ class PromotionViewSet(viewsets.ModelViewSet):
         'title_ru', 'title_kz', 'title_en',
         'description_ru', 'description_kz', 'description_en',
     ]
+
+    def get_serializer_context(self):
+        ctx = super().get_serializer_context()
+        ctx['lang'] = get_lang(self.request)
+        return ctx
 
     def get_permissions(self):
         if self.action in ('create', 'partial_update', 'destroy'):

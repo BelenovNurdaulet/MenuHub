@@ -1,5 +1,6 @@
 from rest_framework import serializers
 
+from MenuHub.core.i18n.lang import localized
 from .models import Menu
 
 LANG_FIELDS = ['name_ru', 'name_kz', 'name_en']
@@ -7,20 +8,28 @@ DESCRIPTION_LANG_FIELDS = ['description_ru', 'description_kz', 'description_en']
 
 
 class MenuShortResponse(serializers.ModelSerializer):
+    name = serializers.SerializerMethodField()
+
+    def get_name(self, obj):
+        return localized(obj, 'name', self.context.get('lang', 'ru'))
+
     class Meta:
         model = Menu
-        fields = ['id', *LANG_FIELDS]
+        fields = ['id', 'name']
 
 
 class MenuListResponse(serializers.ModelSerializer):
+    name = serializers.SerializerMethodField()
     is_currently_active = serializers.BooleanField(read_only=True)
+
+    def get_name(self, obj):
+        return localized(obj, 'name', self.context.get('lang', 'ru'))
 
     class Meta:
         model = Menu
         fields = [
-            'id', *LANG_FIELDS, *DESCRIPTION_LANG_FIELDS,
-            'image', 'is_active', 'start_date', 'end_date',
-            'sort_order', 'is_currently_active',
+            'id', 'name', 'image', 'is_active',
+            'start_date', 'end_date', 'sort_order', 'is_currently_active',
         ]
         read_only_fields = ['id', 'is_currently_active']
 

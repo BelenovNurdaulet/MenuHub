@@ -13,6 +13,7 @@ request_type_schema = extend_schema_view(
         tags=['Table Request Types'],
         summary='Список типов запросов',
         parameters=[
+            OpenApiParameter('lang', str, description='Язык ответа', required=False, enum=['ru', 'kz', 'en']),
             OpenApiParameter('page', int, description='Номер страницы', required=False),
             OpenApiParameter('pageSize', int, description='Элементов на странице (макс. 100)', required=False),
         ],

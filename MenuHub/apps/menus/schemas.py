@@ -8,6 +8,7 @@ menu_schema = extend_schema_view(
         tags=['Menus'],
         summary='Список меню',
         parameters=[
+            OpenApiParameter('lang', str, description='Язык ответа', required=False, enum=['ru', 'kz', 'en']),
             OpenApiParameter(
                 'search', str,
                 description='Поиск по названию и описанию (ru / kz / en)',

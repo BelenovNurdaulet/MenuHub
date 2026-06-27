@@ -2,6 +2,7 @@ from rest_framework import viewsets
 from rest_framework.permissions import AllowAny
 
 from MenuHub.core.http.permissions import IsAdmin
+from MenuHub.core.i18n.lang import get_lang
 from ..models import DishVariant
 from ..schemas import dish_variant_schema
 from ..serializers import DishVariantCreateRequest, DishVariantResponse, DishVariantUpdateRequest
@@ -10,6 +11,11 @@ from ..serializers import DishVariantCreateRequest, DishVariantResponse, DishVar
 @dish_variant_schema
 class DishVariantViewSet(viewsets.ModelViewSet):
     http_method_names = ['get', 'post', 'patch', 'delete']
+
+    def get_serializer_context(self):
+        ctx = super().get_serializer_context()
+        ctx['lang'] = get_lang(self.request)
+        return ctx
 
     def get_queryset(self):
         qs = DishVariant.objects.select_related('dish').prefetch_related('tags').order_by('dish_id', 'sort_order')

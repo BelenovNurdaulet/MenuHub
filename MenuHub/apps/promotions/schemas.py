@@ -8,6 +8,7 @@ promotion_schema = extend_schema_view(
         tags=['Promotions'],
         summary='Список акций',
         parameters=[
+            OpenApiParameter('lang', str, description='Язык ответа', required=False, enum=['ru', 'kz', 'en']),
             OpenApiParameter(
                 'search', str,
                 description='Поиск по заголовку и описанию (ru / kz / en)',

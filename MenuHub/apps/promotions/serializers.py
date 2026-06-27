@@ -1,5 +1,6 @@
 from rest_framework import serializers
 
+from MenuHub.core.i18n.lang import localized
 from MenuHub.apps.categories.serializers import CategoryShortResponse
 from MenuHub.apps.dishes.serializers import DishShortResponse
 from .models import Promotion
@@ -9,15 +10,18 @@ DESCRIPTION_LANG_FIELDS = ['description_ru', 'description_kz', 'description_en']
 
 
 class PromotionListResponse(serializers.ModelSerializer):
+    title = serializers.SerializerMethodField()
     dishes = DishShortResponse(many=True, read_only=True)
     categories = CategoryShortResponse(many=True, read_only=True)
     is_currently_active = serializers.BooleanField(read_only=True)
 
+    def get_title(self, obj):
+        return localized(obj, 'title', self.context.get('lang', 'ru'))
+
     class Meta:
         model = Promotion
         fields = [
-            'id', *TITLE_LANG_FIELDS, *DESCRIPTION_LANG_FIELDS,
-            'image', 'discount_type', 'discount_value',
+            'id', 'title', 'image', 'discount_type', 'discount_value',
             'dishes', 'categories',
             'start_date', 'end_date', 'is_active', 'is_currently_active',
         ]

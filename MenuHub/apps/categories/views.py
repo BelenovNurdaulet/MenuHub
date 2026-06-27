@@ -4,6 +4,7 @@ from rest_framework.permissions import AllowAny
 
 from MenuHub.core.http.pagination import StandardPagination
 from MenuHub.core.http.permissions import IsAdmin
+from MenuHub.core.i18n.lang import get_lang
 from .models import Category
 from .schemas import category_schema
 from .serializers import CategoryCreateRequest, CategoryListResponse, CategoryResponse, CategoryUpdateRequest
@@ -16,6 +17,11 @@ class CategoryViewSet(viewsets.ModelViewSet):
     pagination_class = StandardPagination
     filter_backends = [SearchFilter]
     search_fields = ['name_ru', 'name_kz', 'name_en']
+
+    def get_serializer_context(self):
+        ctx = super().get_serializer_context()
+        ctx['lang'] = get_lang(self.request)
+        return ctx
 
     def get_permissions(self):
         if self.action in ('create', 'partial_update', 'destroy'):
