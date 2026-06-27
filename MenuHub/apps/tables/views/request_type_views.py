@@ -1,6 +1,6 @@
 from drf_spectacular.utils import OpenApiResponse, extend_schema, extend_schema_view
 from rest_framework import viewsets
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import AllowAny
 
 from MenuHub.permissions import IsAdmin
 from MenuHub.serializers import DetailResponse
@@ -51,7 +51,7 @@ class TableRequestTypeViewSet(viewsets.ModelViewSet):
     def get_permissions(self):
         if self.action in ('create', 'partial_update', 'destroy'):
             return [IsAdmin()]
-        return [IsAuthenticated()]
+        return [AllowAny()]
 
     def get_serializer_class(self):
         if self.action == 'create':
