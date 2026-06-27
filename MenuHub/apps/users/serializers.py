@@ -1,14 +1,11 @@
 from rest_framework import serializers
-
 from .models import User
-
 
 class UserResponse(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = ['id', 'username', 'first_name', 'last_name', 'role', 'is_active']
         read_only_fields = ['id']
-
 
 class UserCreateRequest(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True, min_length=8)
@@ -22,14 +19,10 @@ class UserCreateRequest(serializers.ModelSerializer):
     def create(self, validated_data):
         return User.objects.create_user(**validated_data)
 
-
 class UserUpdateRequest(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = ['username', 'first_name', 'last_name', 'role', 'is_active']
 
-
 class SetPasswordRequest(serializers.Serializer):
     password = serializers.CharField(min_length=8, write_only=True)
-
-

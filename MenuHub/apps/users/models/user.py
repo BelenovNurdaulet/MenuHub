@@ -26,6 +26,7 @@ class User(AbstractUser):
     email = None
     first_name = models.CharField(max_length=150, blank=True)
     last_name = models.CharField(max_length=150, blank=True)
+
     role = models.CharField(
         max_length=20,
         choices=Role.choices,
