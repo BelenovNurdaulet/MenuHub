@@ -1,10 +1,10 @@
 from drf_spectacular.utils import OpenApiParameter, OpenApiResponse, extend_schema, extend_schema_view
 
 from MenuHub.serializers import DetailResponse
-from ..models import TagSlug
+from ..models import TagCode
 from ..serializers import DishCreateRequest, DishResponse, DishUpdateRequest
 
-_TAG_CHOICES = [slug for slug, _ in TagSlug.choices]
+_TAG_CHOICES = [slug for slug, _ in TagCode.choices]
 
 dish_schema = extend_schema_view(
     list=extend_schema(

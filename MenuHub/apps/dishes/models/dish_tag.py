@@ -1,7 +1,7 @@
 from django.db import models
 
 
-class TagSlug(models.TextChoices):
+class TagCode(models.TextChoices):
     SPICY = 'spicy'
     HALAL = 'halal'
     VEGETARIAN = 'vegetarian'
@@ -21,12 +21,15 @@ class TagSlug(models.TextChoices):
     NON_ALCOHOLIC = 'non_alcoholic'
 
     KIDS = 'kids'
-
     SUGAR_FREE = 'sugar_free'
 
 
 class Tag(models.Model):
-    slug = models.CharField(max_length=50, choices=TagSlug.choices, unique=True)
+    slug = models.CharField(
+        max_length=50,
+        choices=TagCode.choices,
+        unique=True,
+    )
 
     class Meta:
         ordering = ['slug']

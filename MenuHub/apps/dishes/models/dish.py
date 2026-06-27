@@ -14,39 +14,23 @@ class Dish(TimeStampedModel):
     description_kz = models.TextField(blank=True)
     description_en = models.TextField(blank=True)
 
-    categories = models.ManyToManyField(
-        Category,
-        related_name='dishes',
-    )
+    categories = models.ManyToManyField(Category, related_name='dishes')
+    tags = models.ManyToManyField(Tag, related_name='dishes', blank=True)
 
-    tags = models.ManyToManyField(
-        Tag,
-        related_name='dishes',
-        blank=True,
-    )
+    image = models.ImageField(upload_to='dishes/', blank=True, null=True)
 
-    image = models.ImageField(
-        upload_to='dishes/',
-        blank=True,
-        null=True,
-    )
-
-    price = models.DecimalField(
-        max_digits=10,
-        decimal_places=2,
-        null=True,
-        blank=True,
-    )
+    price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
 
     calories = models.PositiveIntegerField(null=True, blank=True)
-    proteins = models.DecimalField(max_digits=6, decimal_places=1, null=True, blank=True)
-    fats = models.DecimalField(max_digits=6, decimal_places=1, null=True, blank=True)
-    carbohydrates = models.DecimalField(max_digits=6, decimal_places=1, null=True, blank=True)
+    proteins = models.DecimalField(max_digits=5, decimal_places=1, null=True, blank=True)
+    fats = models.DecimalField(max_digits=5, decimal_places=1, null=True, blank=True)
+    carbohydrates = models.DecimalField(max_digits=5, decimal_places=1, null=True, blank=True)
     weight = models.PositiveIntegerField(null=True, blank=True)
 
     is_active = models.BooleanField(default=True)
     is_available = models.BooleanField(default=True)
     has_variants = models.BooleanField(default=False)
+
     sort_order = models.PositiveIntegerField(default=0)
 
     class Meta:
