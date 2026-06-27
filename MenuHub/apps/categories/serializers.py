@@ -1,7 +1,7 @@
 from rest_framework import serializers
 
-from .models import Category
 from MenuHub.apps.menus.serializers import MenuShortResponse
+from .models import Category
 
 LANG_FIELDS = ['name_ru', 'name_kz', 'name_en']
 

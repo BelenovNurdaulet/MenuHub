@@ -1,8 +1,8 @@
 from rest_framework import serializers
 
-from ..models import TableRequest
-from .table import TableShortResponse
 from .request_type import TableRequestTypeShortResponse
+from .table import TableShortResponse
+from ..models import TableRequest
 
 
 class TableRequestResponse(serializers.ModelSerializer):

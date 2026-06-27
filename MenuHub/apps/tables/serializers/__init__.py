@@ -1,11 +1,11 @@
-from .table import TableCreateRequest, TableResponse, TableShortResponse, TableUpdateRequest
+from .request import TableRequestCreateRequest, TableRequestResponse, TableRequestUpdateRequest
 from .request_type import (
     TableRequestTypeCreateRequest,
     TableRequestTypeResponse,
     TableRequestTypeShortResponse,
     TableRequestTypeUpdateRequest,
 )
-from .request import TableRequestCreateRequest, TableRequestResponse, TableRequestUpdateRequest
+from .table import TableCreateRequest, TableResponse, TableShortResponse, TableUpdateRequest
 
 __all__ = [
     'TableCreateRequest', 'TableResponse', 'TableShortResponse', 'TableUpdateRequest',

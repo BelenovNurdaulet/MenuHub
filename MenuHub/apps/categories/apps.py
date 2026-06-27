@@ -3,4 +3,3 @@
 
 class CategoriesConfig(AppConfig):
     name = 'MenuHub.apps.categories'
-

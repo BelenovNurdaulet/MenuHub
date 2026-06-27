@@ -3,4 +3,3 @@
 
 class TablesConfig(AppConfig):
     name = 'MenuHub.apps.tables'
-

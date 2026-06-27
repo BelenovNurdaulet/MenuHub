@@ -20,7 +20,7 @@ class UserManager(BaseUserManager):
         return self.create_user(username, password, **extra_fields)
 
 
-class User(TimeStampedModel , AbstractUser):
+class User(TimeStampedModel, AbstractUser):
     class Role(models.TextChoices):
         ADMIN = 'admin'
         WAITER = 'waiter'

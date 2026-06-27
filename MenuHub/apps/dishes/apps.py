@@ -3,4 +3,3 @@
 
 class DishesConfig(AppConfig):
     name = 'MenuHub.apps.dishes'
-

@@ -3,4 +3,3 @@
 
 class SettingsConfig(AppConfig):
     name = 'MenuHub.apps.settings'
-

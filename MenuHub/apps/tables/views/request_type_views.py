@@ -2,13 +2,13 @@ from rest_framework import viewsets
 from rest_framework.permissions import AllowAny
 
 from MenuHub.permissions import IsAdmin
+from .request_type_schemas import request_type_schema
 from ..models import TableRequestType
 from ..serializers import (
     TableRequestTypeCreateRequest,
     TableRequestTypeResponse,
     TableRequestTypeUpdateRequest,
 )
-from .request_type_schemas import request_type_schema
 
 
 @request_type_schema

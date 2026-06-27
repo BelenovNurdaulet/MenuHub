@@ -2,6 +2,7 @@ from rest_framework import status, viewsets
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 
+from .request_schemas import create_schema, list_schema, partial_update_schema
 from ..models import TableRequest
 from ..serializers import (
     TableRequestCreateRequest,
@@ -9,7 +10,6 @@ from ..serializers import (
     TableRequestUpdateRequest,
 )
 from ..services import TableRequestService
-from .request_schemas import create_schema, list_schema, partial_update_schema
 
 
 class TableRequestViewSet(viewsets.ViewSet):

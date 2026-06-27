@@ -2,9 +2,9 @@ from rest_framework import viewsets
 from rest_framework.permissions import IsAuthenticated
 
 from MenuHub.permissions import IsAdmin
+from .table_schemas import table_schema
 from ..models import Table
 from ..serializers import TableCreateRequest, TableResponse, TableUpdateRequest
-from .table_schemas import table_schema
 
 
 @table_schema

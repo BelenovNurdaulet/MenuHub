@@ -1,4 +1,5 @@
 from django.db import models
+
 from MenuHub.apps.categories.models import Category
 
 
