@@ -1,6 +1,8 @@
 from django.contrib.auth.models import AbstractUser, BaseUserManager
 from django.db import models
 
+from MenuHub.core.models import TimeStampedModel
+
 
 class UserManager(BaseUserManager):
     def create_user(self, username, password=None, **extra_fields):
@@ -18,7 +20,7 @@ class UserManager(BaseUserManager):
         return self.create_user(username, password, **extra_fields)
 
 
-class User(AbstractUser):
+class User(TimeStampedModel , AbstractUser):
     class Role(models.TextChoices):
         ADMIN = 'admin'
         WAITER = 'waiter'

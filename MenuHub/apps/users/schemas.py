@@ -1,14 +1,19 @@
-from drf_spectacular.utils import OpenApiResponse, extend_schema, extend_schema_view
+from drf_spectacular.utils import OpenApiParameter, OpenApiResponse, extend_schema, extend_schema_view
 
 from MenuHub.serializers import DetailResponse
-from .serializers import SetPasswordRequest, UserCreateRequest, UserResponse, UserUpdateRequest
+from .serializers import SetPasswordRequest, UserCreateRequest, UserListResponse, UserResponse, UserUpdateRequest
 
 user_schema = extend_schema_view(
     list=extend_schema(
         tags=['Users'],
         summary='Список пользователей',
-        description='Возвращает список всех пользователей системы.',
-        responses={200: UserResponse(many=True)},
+        description='Возвращает постраничный список пользователей системы.',
+        parameters=[
+            OpenApiParameter('search', str, description='Поиск по username, имени или фамилии', required=False),
+            OpenApiParameter('page', int, description='Номер страницы', required=False),
+            OpenApiParameter('pageSize', int, description='Элементов на странице (макс. 100)', required=False),
+        ],
+        responses={200: UserListResponse(many=True)},
     ),
     create=extend_schema(
         tags=['Users'],
@@ -23,7 +28,7 @@ user_schema = extend_schema_view(
     retrieve=extend_schema(
         tags=['Users'],
         summary='Получить пользователя',
-        description='Возвращает данные пользователя по `id`.',
+        description='Возвращает данные пользователя по `id`, включая даты создания и обновления.',
         responses={
             200: UserResponse,
             404: OpenApiResponse(response=DetailResponse, description='Пользователь не найден'),
