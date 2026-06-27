@@ -1,0 +1,40 @@
+from drf_spectacular.utils import OpenApiParameter, OpenApiResponse, extend_schema
+
+from MenuHub.serializers import DetailResponse
+from ..serializers import (
+    TableRequestCreateRequest,
+    TableRequestResponse,
+    TableRequestUpdateRequest,
+)
+
+list_schema = extend_schema(
+    tags=['Tables - Requests'],
+    summary='Список запросов от столов',
+    description='Доступно только персоналу. Фильтрация: `?status=pending`.',
+    parameters=[
+        OpenApiParameter('status', str, description='pending / completed / cancelled'),
+    ],
+    responses={200: TableRequestResponse(many=True)},
+)
+
+create_schema = extend_schema(
+    tags=['Tables - Requests'],
+    summary='Создать запрос от стола',
+    description='Публичный эндпоинт - гость отправляет запрос по токену QR-кода.',
+    request=TableRequestCreateRequest,
+    responses={
+        201: TableRequestResponse,
+        400: OpenApiResponse(response=DetailResponse, description='Неверный токен или тип запроса'),
+    },
+)
+
+partial_update_schema = extend_schema(
+    tags=['Tables - Requests'],
+    summary='Обновить статус запроса',
+    description='Официант отмечает запрос как выполненный или отменённый.',
+    request=TableRequestUpdateRequest,
+    responses={
+        200: TableRequestResponse,
+        404: OpenApiResponse(response=DetailResponse, description='Запрос не найден'),
+    },
+)

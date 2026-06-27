@@ -1,6 +1,7 @@
 SUPPORTED_LANGS = ('ru', 'kz', 'en')
 DEFAULT_LANG = 'ru'
 
+
 def get_lang(request) -> str:
     if request is None:
         return DEFAULT_LANG
