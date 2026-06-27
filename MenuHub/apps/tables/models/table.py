@@ -3,13 +3,15 @@ import string
 
 from django.db import IntegrityError, models, transaction
 
+from MenuHub.core.models import TimeStampedModel
+
 
 def generate_token():
     alphabet = string.ascii_uppercase + string.digits
     return ''.join(secrets.choice(alphabet) for _ in range(8))
 
 
-class Table(models.Model):
+class Table(TimeStampedModel):
     number = models.PositiveIntegerField(unique=True)
     token = models.CharField(max_length=8, unique=True, default=generate_token)
     is_active = models.BooleanField(default=True)

@@ -11,11 +11,18 @@ class TableRequestTypeShortResponse(serializers.ModelSerializer):
         fields = ['code', *LANG_FIELDS]
 
 
-class TableRequestTypeResponse(serializers.ModelSerializer):
+class TableRequestTypeListResponse(serializers.ModelSerializer):
     class Meta:
         model = TableRequestType
         fields = ['id', 'code', *LANG_FIELDS, 'is_active']
         read_only_fields = ['id']
+
+
+class TableRequestTypeResponse(serializers.ModelSerializer):
+    class Meta:
+        model = TableRequestType
+        fields = ['id', 'code', *LANG_FIELDS, 'is_active', 'created_at', 'updated_at']
+        read_only_fields = ['id', 'created_at', 'updated_at']
 
 
 class TableRequestTypeCreateRequest(serializers.ModelSerializer):

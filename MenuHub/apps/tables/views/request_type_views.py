@@ -1,11 +1,13 @@
 from rest_framework import viewsets
 from rest_framework.permissions import AllowAny
 
+from MenuHub.pagination import StandardPagination
 from MenuHub.permissions import IsAdmin
-from .request_type_schemas import request_type_schema
 from ..models import TableRequestType
+from ..schemas import request_type_schema
 from ..serializers import (
     TableRequestTypeCreateRequest,
+    TableRequestTypeListResponse,
     TableRequestTypeResponse,
     TableRequestTypeUpdateRequest,
 )
@@ -15,6 +17,7 @@ from ..serializers import (
 class TableRequestTypeViewSet(viewsets.ModelViewSet):
     queryset = TableRequestType.objects.all().order_by('code')
     http_method_names = ['get', 'post', 'patch', 'delete']
+    pagination_class = StandardPagination
 
     def get_permissions(self):
         if self.action in ('create', 'partial_update', 'destroy'):
@@ -22,6 +25,8 @@ class TableRequestTypeViewSet(viewsets.ModelViewSet):
         return [AllowAny()]
 
     def get_serializer_class(self):
+        if self.action == 'list':
+            return TableRequestTypeListResponse
         if self.action == 'create':
             return TableRequestTypeCreateRequest
         if self.action == 'partial_update':

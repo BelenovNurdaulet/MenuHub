@@ -9,11 +9,18 @@ class TableShortResponse(serializers.ModelSerializer):
         fields = ['id', 'number']
 
 
-class TableResponse(serializers.ModelSerializer):
+class TableListResponse(serializers.ModelSerializer):
     class Meta:
         model = Table
         fields = ['id', 'number', 'token', 'is_active']
         read_only_fields = ['id', 'token']
+
+
+class TableResponse(serializers.ModelSerializer):
+    class Meta:
+        model = Table
+        fields = ['id', 'number', 'token', 'is_active', 'created_at', 'updated_at']
+        read_only_fields = ['id', 'token', 'created_at', 'updated_at']
 
 
 class TableCreateRequest(serializers.ModelSerializer):

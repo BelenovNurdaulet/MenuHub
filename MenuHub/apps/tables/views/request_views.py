@@ -2,8 +2,9 @@ from rest_framework import status, viewsets
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 
-from .request_schemas import create_schema, list_schema, partial_update_schema
+from MenuHub.pagination import StandardPagination
 from ..models import TableRequest
+from ..schemas import create_schema, list_schema, partial_update_schema
 from ..serializers import (
     TableRequestCreateRequest,
     TableRequestResponse,
@@ -12,7 +13,8 @@ from ..serializers import (
 from ..services import TableRequestService
 
 
-class TableRequestViewSet(viewsets.ViewSet):
+class TableRequestViewSet(viewsets.GenericViewSet):
+    pagination_class = StandardPagination
 
     def get_permissions(self):
         if self.action == 'create':
@@ -25,6 +27,9 @@ class TableRequestViewSet(viewsets.ViewSet):
         status_filter = request.query_params.get('status')
         if status_filter:
             qs = qs.filter(status=status_filter)
+        page = self.paginate_queryset(qs)
+        if page is not None:
+            return self.get_paginated_response(TableRequestResponse(page, many=True).data)
         return Response(TableRequestResponse(qs, many=True).data)
 
     @create_schema

@@ -1,7 +1,9 @@
 from django.db import models
 
+from MenuHub.core.models import TimeStampedModel
 
-class TableRequestType(models.Model):
+
+class TableRequestType(TimeStampedModel):
     code = models.CharField(max_length=50, unique=True)
 
     name_ru = models.CharField(max_length=100)

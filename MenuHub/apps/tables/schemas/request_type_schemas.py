@@ -1,8 +1,9 @@
-from drf_spectacular.utils import OpenApiResponse, extend_schema, extend_schema_view
+from drf_spectacular.utils import OpenApiParameter, OpenApiResponse, extend_schema, extend_schema_view
 
 from MenuHub.serializers import DetailResponse
 from ..serializers import (
     TableRequestTypeCreateRequest,
+    TableRequestTypeListResponse,
     TableRequestTypeResponse,
     TableRequestTypeUpdateRequest,
 )
@@ -11,7 +12,11 @@ request_type_schema = extend_schema_view(
     list=extend_schema(
         tags=['Tables - Request Types'],
         summary='Список типов запросов',
-        responses={200: TableRequestTypeResponse(many=True)},
+        parameters=[
+            OpenApiParameter('page', int, description='Номер страницы', required=False),
+            OpenApiParameter('pageSize', int, description='Элементов на странице (макс. 100)', required=False),
+        ],
+        responses={200: TableRequestTypeListResponse(many=True)},
     ),
     create=extend_schema(
         tags=['Tables - Request Types'],
