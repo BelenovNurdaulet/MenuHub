@@ -10,7 +10,7 @@ from ..serializers import (
 
 request_type_schema = extend_schema_view(
     list=extend_schema(
-        tags=['Tables - Request Types'],
+        tags=['Table Request Types'],
         summary='Список типов запросов',
         parameters=[
             OpenApiParameter('page', int, description='Номер страницы', required=False),
@@ -19,7 +19,7 @@ request_type_schema = extend_schema_view(
         responses={200: TableRequestTypeListResponse(many=True)},
     ),
     create=extend_schema(
-        tags=['Tables - Request Types'],
+        tags=['Table Request Types'],
         summary='Создать тип запроса',
         request=TableRequestTypeCreateRequest,
         responses={
@@ -28,18 +28,18 @@ request_type_schema = extend_schema_view(
         },
     ),
     retrieve=extend_schema(
-        tags=['Tables - Request Types'],
+        tags=['Table Request Types'],
         summary='Получить тип запроса',
         responses={200: TableRequestTypeResponse},
     ),
     partial_update=extend_schema(
-        tags=['Tables - Request Types'],
+        tags=['Table Request Types'],
         summary='Обновить тип запроса',
         request=TableRequestTypeUpdateRequest,
         responses={200: TableRequestTypeResponse},
     ),
     destroy=extend_schema(
-        tags=['Tables - Request Types'],
+        tags=['Table Request Types'],
         summary='Удалить тип запроса',
         responses={204: OpenApiResponse(description='Удалён')},
     ),

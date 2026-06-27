@@ -5,7 +5,7 @@ from ..serializers import TableCreateRequest, TableListResponse, TableResponse, 
 
 table_schema = extend_schema_view(
     list=extend_schema(
-        tags=['Tables - Management'],
+        tags=['Tables'],
         summary='Список столов',
         parameters=[
             OpenApiParameter('page', int, description='Номер страницы', required=False),
@@ -14,7 +14,7 @@ table_schema = extend_schema_view(
         responses={200: TableListResponse(many=True)},
     ),
     create=extend_schema(
-        tags=['Tables - Management'],
+        tags=['Tables'],
         summary='Создать стол',
         request=TableCreateRequest,
         responses={
@@ -23,7 +23,7 @@ table_schema = extend_schema_view(
         },
     ),
     retrieve=extend_schema(
-        tags=['Tables - Management'],
+        tags=['Tables'],
         summary='Получить стол',
         responses={
             200: TableResponse,
@@ -31,7 +31,7 @@ table_schema = extend_schema_view(
         },
     ),
     partial_update=extend_schema(
-        tags=['Tables - Management'],
+        tags=['Tables'],
         summary='Обновить стол',
         request=TableUpdateRequest,
         responses={
@@ -40,7 +40,7 @@ table_schema = extend_schema_view(
         },
     ),
     destroy=extend_schema(
-        tags=['Tables - Management'],
+        tags=['Tables'],
         summary='Удалить стол',
         responses={204: OpenApiResponse(description='Удалён')},
     ),
