@@ -1,17 +1,23 @@
 from rest_framework import viewsets
+from rest_framework.filters import SearchFilter
 from rest_framework.permissions import AllowAny
 
 from MenuHub.pagination import StandardPagination
 from MenuHub.permissions import IsAdmin
 from ..models import Dish
 from ..schemas import dish_schema
-from ..serializers import DishCreateRequest, DishResponse, DishUpdateRequest
+from ..serializers import DishCreateRequest, DishListResponse, DishResponse, DishUpdateRequest
 
 
 @dish_schema
 class DishViewSet(viewsets.ModelViewSet):
     http_method_names = ['get', 'post', 'patch', 'delete']
     pagination_class = StandardPagination
+    filter_backends = [SearchFilter]
+    search_fields = [
+        'name_ru', 'name_kz', 'name_en',
+        'description_ru', 'description_kz', 'description_en',
+    ]
 
     def get_queryset(self):
         qs = Dish.objects.prefetch_related('variants', 'categories', 'tags').all()
@@ -26,6 +32,8 @@ class DishViewSet(viewsets.ModelViewSet):
         return [AllowAny()]
 
     def get_serializer_class(self):
+        if self.action == 'list':
+            return DishListResponse
         if self.action == 'create':
             return DishCreateRequest
         if self.action == 'partial_update':

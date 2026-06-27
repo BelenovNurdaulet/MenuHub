@@ -14,6 +14,21 @@ class DishShortResponse(serializers.ModelSerializer):
         model = Dish
         fields = ['id', *NAME_LANG_FIELDS, 'price']
 
+class DishListResponse(serializers.ModelSerializer):
+    categories = CategoryShortResponse(many=True, read_only=True)
+    variants = DishVariantResponse(many=True, read_only=True)
+    tags = serializers.SlugRelatedField(many=True, slug_field='slug', read_only=True)
+
+    class Meta:
+        model = Dish
+        fields = [
+            'id', *NAME_LANG_FIELDS, *DESCRIPTION_LANG_FIELDS,
+            'image', 'categories', 'price', *NUTRITION_FIELDS,
+            'tags', 'is_active', 'is_available', 'has_variants', 'sort_order',
+            'variants',
+        ]
+        read_only_fields = ['id', 'created_at', 'updated_at']
+
 
 class DishResponse(serializers.ModelSerializer):
     categories = CategoryShortResponse(many=True, read_only=True)

@@ -12,6 +12,11 @@ dish_schema = extend_schema_view(
         summary='Список блюд',
         parameters=[
             OpenApiParameter(
+                'search', str,
+                description='Поиск по названию и описанию (ru / kz / en)',
+                required=False,
+            ),
+            OpenApiParameter(
                 'tag', str,
                 description=f'Фильтр по тегу. Доступные: {", ".join(_TAG_CHOICES)}',
                 required=False,
