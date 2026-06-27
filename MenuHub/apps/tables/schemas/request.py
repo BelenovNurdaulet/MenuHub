@@ -1,6 +1,6 @@
 from drf_spectacular.utils import OpenApiParameter, OpenApiResponse, extend_schema
 
-from MenuHub.core.serializers import DetailResponse
+from MenuHub.core.http.serializers import DetailResponse
 from ..serializers import (
     TableRequestCreateRequest,
     TableRequestResponse,

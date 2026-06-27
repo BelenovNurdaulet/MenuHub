@@ -2,8 +2,8 @@ from rest_framework import viewsets
 from rest_framework.filters import SearchFilter
 from rest_framework.permissions import AllowAny
 
-from MenuHub.core.pagination import StandardPagination
-from MenuHub.core.permissions import IsAdmin
+from MenuHub.core.http.pagination import StandardPagination
+from MenuHub.core.http.permissions import IsAdmin
 from .models import Menu
 from .schemas import menu_schema
 from .serializers import MenuCreateRequest, MenuListResponse, MenuResponse, MenuUpdateRequest

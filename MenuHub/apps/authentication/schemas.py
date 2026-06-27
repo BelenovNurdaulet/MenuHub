@@ -1,7 +1,7 @@
 from drf_spectacular.utils import OpenApiResponse, extend_schema
 
 from MenuHub.apps.users.serializers import UserResponse
-from MenuHub.core.serializers import DetailResponse
+from MenuHub.core.http.serializers import DetailResponse
 from .serializers import LoginRequest
 
 login_schema = extend_schema(

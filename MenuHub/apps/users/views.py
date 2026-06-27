@@ -3,8 +3,8 @@ from rest_framework.decorators import action
 from rest_framework.filters import SearchFilter
 from rest_framework.response import Response
 
-from MenuHub.core.pagination import StandardPagination
-from MenuHub.core.permissions import IsAdmin
+from MenuHub.core.http.pagination import StandardPagination
+from MenuHub.core.http.permissions import IsAdmin
 from .models import User
 from .schemas import set_password_schema, user_schema
 from .serializers import SetPasswordRequest, UserCreateRequest, UserListResponse, UserResponse, UserUpdateRequest

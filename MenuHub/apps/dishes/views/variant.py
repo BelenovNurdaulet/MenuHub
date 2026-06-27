@@ -1,7 +1,7 @@
 from rest_framework import viewsets
 from rest_framework.permissions import AllowAny
 
-from MenuHub.core.permissions import IsAdmin
+from MenuHub.core.http.permissions import IsAdmin
 from ..models import DishVariant
 from ..schemas import dish_variant_schema
 from ..serializers import DishVariantCreateRequest, DishVariantResponse, DishVariantUpdateRequest

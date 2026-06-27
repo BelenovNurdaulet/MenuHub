@@ -1,6 +1,6 @@
 from drf_spectacular.utils import OpenApiResponse, extend_schema
 
-from MenuHub.core.serializers import DetailResponse
+from MenuHub.core.http.serializers import DetailResponse
 from .serializers import SettingsResponse, SettingsUpdateRequest
 
 get_schema = extend_schema(

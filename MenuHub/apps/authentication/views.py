@@ -4,7 +4,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from MenuHub.apps.users.serializers import UserResponse
-from .jwt import REFRESH_COOKIE, clear_auth_cookies, set_auth_cookies
+from MenuHub.core.security.jwt import REFRESH_COOKIE, clear_auth_cookies, set_auth_cookies
 from .schemas import login_schema, logout_schema, me_schema, refresh_schema
 from .serializers import LoginRequest
 from .services import AuthService
