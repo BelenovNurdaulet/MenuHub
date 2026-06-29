@@ -1,4 +1,4 @@
 from .restaurant import RestaurantViewSet
-from .settings import SettingsView
+from .settings import RestaurantSettingsView
 
-__all__ = ['RestaurantViewSet', 'SettingsView']
+__all__ = ['RestaurantViewSet', 'RestaurantSettingsView']

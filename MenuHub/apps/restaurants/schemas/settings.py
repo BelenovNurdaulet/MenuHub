@@ -4,13 +4,13 @@ from MenuHub.core.http.serializers import DetailResponse
 from ..serializers import SettingsResponse, SettingsUpdateRequest
 
 get_schema = extend_schema(
-    tags=['Settings'],
+    tags=['Restaurant Settings'],
     summary='Получить настройки ресторана',
     responses={200: SettingsResponse},
 )
 
 patch_schema = extend_schema(
-    tags=['Settings'],
+    tags=['Restaurant Settings'],
     summary='Обновить настройки ресторана',
     request=SettingsUpdateRequest,
     responses={

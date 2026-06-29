@@ -9,7 +9,7 @@ from ..schemas import get_schema, patch_schema
 from ..serializers import SettingsResponse, SettingsUpdateRequest
 
 
-class SettingsView(APIView):
+class RestaurantSettingsView(APIView):
 
     def get_permissions(self):
         if self.request.method == 'GET':
