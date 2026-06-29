@@ -12,7 +12,6 @@ from .serializers import CategoryCreateRequest, CategoryListResponse, CategoryRe
 
 @category_schema
 class CategoryViewSet(viewsets.ModelViewSet):
-    queryset = Category.objects.select_related('menu').all()
     http_method_names = ['get', 'post', 'patch', 'delete']
     pagination_class = StandardPagination
     filter_backends = [SearchFilter]
@@ -22,6 +21,12 @@ class CategoryViewSet(viewsets.ModelViewSet):
         ctx = super().get_serializer_context()
         ctx['lang'] = get_lang(self.request)
         return ctx
+
+    def get_queryset(self):
+        restaurant = getattr(self.request, 'restaurant', None)
+        if restaurant is None:
+            return Category.objects.none()
+        return Category.objects.filter(menu__restaurant=restaurant).select_related('menu')
 
     def get_permissions(self):
         if self.action in ('create', 'partial_update', 'destroy'):

@@ -3,9 +3,16 @@ from django.db import models
 
 
 class Settings(models.Model):
+    restaurant = models.OneToOneField(
+        'restaurants.Restaurant',
+        on_delete=models.CASCADE,
+        related_name='settings',
+    )
+
     is_russian_enabled = models.BooleanField(default=True)
     is_kazakh_enabled = models.BooleanField(default=True)
     is_english_enabled = models.BooleanField(default=False)
+
     service_charge_percent = models.DecimalField(
         max_digits=5,
         decimal_places=2,

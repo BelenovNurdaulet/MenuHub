@@ -12,9 +12,18 @@ def generate_token():
 
 
 class Table(TimeStampedModel):
-    number = models.PositiveIntegerField(unique=True)
+    restaurant = models.ForeignKey(
+        'restaurants.Restaurant',
+        on_delete=models.CASCADE,
+        related_name='tables',
+    )
+
+    number = models.PositiveIntegerField()
     token = models.CharField(max_length=8, unique=True, default=generate_token)
     is_active = models.BooleanField(default=True)
+
+    class Meta:
+        unique_together = [('restaurant', 'number')]
 
     def save(self, *args, **kwargs):
         for _ in range(10):

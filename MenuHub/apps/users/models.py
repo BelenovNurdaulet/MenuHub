@@ -16,14 +16,15 @@ class UserManager(BaseUserManager):
     def create_superuser(self, username, password=None, **extra_fields):
         extra_fields.setdefault('is_staff', True)
         extra_fields.setdefault('is_superuser', True)
-        extra_fields.setdefault('role', 'admin')
+        extra_fields.setdefault('role', 'superadmin')
         return self.create_user(username, password, **extra_fields)
 
 
 class User(TimeStampedModel, AbstractUser):
     class Role(models.TextChoices):
-        ADMIN = 'admin'
-        WAITER = 'waiter'
+        SUPERADMIN = 'superadmin', 'SuperAdmin'
+        ADMIN = 'admin', 'Admin'
+        WAITER = 'waiter', 'Waiter'
 
     email = None
     first_name = models.CharField(max_length=150, blank=True)
@@ -33,6 +34,14 @@ class User(TimeStampedModel, AbstractUser):
         max_length=20,
         choices=Role.choices,
         default=Role.WAITER,
+    )
+
+    restaurant = models.ForeignKey(
+        'restaurants.Restaurant',
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='users',
     )
 
     objects = UserManager()

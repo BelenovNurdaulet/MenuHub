@@ -1,7 +1,9 @@
 from rest_framework import serializers
 
 from MenuHub.core.i18n.lang import localized
+from MenuHub.apps.categories.models import Category
 from MenuHub.apps.categories.serializers import CategoryShortResponse
+from MenuHub.apps.dishes.models import Dish
 from MenuHub.apps.dishes.serializers import DishShortResponse
 from .models import Promotion
 
@@ -55,6 +57,17 @@ class PromotionCreateRequest(serializers.ModelSerializer):
             'start_date', 'end_date', 'is_active',
         ]
 
+    def get_fields(self):
+        fields = super().get_fields()
+        request = self.context.get('request')
+        restaurant = getattr(request, 'restaurant', None) if request else None
+        if restaurant is not None:
+            fields['dishes'].child_relation.queryset = Dish.objects.filter(restaurant=restaurant)
+            fields['categories'].child_relation.queryset = Category.objects.filter(
+                menu__restaurant=restaurant
+            )
+        return fields
+
     def validate(self, attrs):
         discount_type = attrs.get('discount_type', Promotion.DiscountType.INFO)
         discount_value = attrs.get('discount_value')
@@ -80,6 +93,17 @@ class PromotionUpdateRequest(serializers.ModelSerializer):
             'dishes', 'categories',
             'start_date', 'end_date', 'is_active',
         ]
+
+    def get_fields(self):
+        fields = super().get_fields()
+        request = self.context.get('request')
+        restaurant = getattr(request, 'restaurant', None) if request else None
+        if restaurant is not None:
+            fields['dishes'].child_relation.queryset = Dish.objects.filter(restaurant=restaurant)
+            fields['categories'].child_relation.queryset = Category.objects.filter(
+                menu__restaurant=restaurant
+            )
+        return fields
 
     def validate(self, attrs):
         instance = self.instance

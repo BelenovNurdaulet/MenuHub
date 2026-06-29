@@ -29,7 +29,15 @@ class TableRequestViewSet(viewsets.GenericViewSet):
 
     @list_schema
     def list(self, request):
-        qs = TableRequest.objects.select_related('table', 'request_type').order_by('-created_at')
+        restaurant = getattr(request, 'restaurant', None)
+        if restaurant is None:
+            return Response({'detail': 'Ресторан не определён.'}, status=status.HTTP_400_BAD_REQUEST)
+        qs = (
+            TableRequest.objects
+            .filter(table__restaurant=restaurant)
+            .select_related('table', 'request_type')
+            .order_by('-created_at')
+        )
         status_filter = request.query_params.get('status')
         if status_filter:
             qs = qs.filter(status=status_filter)
@@ -40,20 +48,31 @@ class TableRequestViewSet(viewsets.GenericViewSet):
 
     @create_schema
     def create(self, request):
+        restaurant = getattr(request, 'restaurant', None)
+        if restaurant is None:
+            return Response({'detail': 'Ресторан не определён.'}, status=status.HTTP_400_BAD_REQUEST)
         serializer = TableRequestCreateRequest(data=request.data)
         serializer.is_valid(raise_exception=True)
         try:
-            table_request = TableRequestService.create(**serializer.validated_data)
+            table_request = TableRequestService.create(
+                restaurant=restaurant,
+                **serializer.validated_data,
+            )
         except ValueError as e:
             return Response({'detail': str(e)}, status=status.HTTP_400_BAD_REQUEST)
         return Response(TableRequestResponse(table_request).data, status=status.HTTP_201_CREATED)
 
     @partial_update_schema
     def partial_update(self, request, pk=None):
+        restaurant = getattr(request, 'restaurant', None)
         serializer = TableRequestUpdateRequest(data=request.data)
         serializer.is_valid(raise_exception=True)
         try:
-            table_request = TableRequestService.update_status(pk, serializer.validated_data['status'])
+            table_request = TableRequestService.update_status(
+                pk=pk,
+                status=serializer.validated_data['status'],
+                restaurant=restaurant,
+            )
         except TableRequest.DoesNotExist:
             return Response({'detail': 'Запрос не найден.'}, status=status.HTTP_404_NOT_FOUND)
         return Response(TableRequestResponse(table_request).data)

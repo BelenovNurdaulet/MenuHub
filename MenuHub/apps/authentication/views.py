@@ -48,7 +48,9 @@ class MeView(APIView):
 
     @me_schema
     def get(self, request):
-        return Response(UserResponse(request.user).data)
+        from MenuHub.apps.users.models import User
+        user = User.objects.select_related('restaurant').get(pk=request.user.pk)
+        return Response(UserResponse(user).data)
 
 
 class LogoutView(APIView):

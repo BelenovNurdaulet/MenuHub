@@ -24,6 +24,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'rest_framework_simplejwt.token_blacklist',
     'drf_spectacular',
+    'MenuHub.apps.restaurants.apps.RestaurantsConfig',
     'MenuHub.apps.users.apps.UsersConfig',
     'MenuHub.apps.authentication.apps.AuthenticationConfig',
     'MenuHub.apps.categories.apps.CategoriesConfig',
@@ -43,6 +44,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'MenuHub.core.middleware.tenant.TenantMiddleware',
 ]
 
 ROOT_URLCONF = 'MenuHub.config.urls'
@@ -140,7 +142,8 @@ SPECTACULAR_SETTINGS = {
     'SORT_OPERATIONS': False,
     'TAGS': [
         {'name': 'Auth', 'description': 'Аутентификация и управление сессией'},
-        {'name': 'Users', 'description': 'Управление пользователями системы'},
+        {'name': 'Restaurants', 'description': 'Управление ресторанами (только SuperAdmin)'},
+        {'name': 'Users', 'description': 'Управление пользователями ресторана'},
     ],
     'SECURITY': [{'bearerAuth': []}],
     'COMPONENTS': {

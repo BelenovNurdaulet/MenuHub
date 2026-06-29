@@ -1,5 +1,6 @@
 from rest_framework import serializers
 
+from MenuHub.apps.categories.models import Category
 from MenuHub.core.i18n.lang import localized
 from MenuHub.apps.categories.serializers import CategoryShortResponse
 from ..models import Dish, Tag
@@ -72,6 +73,16 @@ class DishCreateRequest(serializers.ModelSerializer):
             'tags', 'is_active', 'is_available', 'has_variants', 'sort_order',
         ]
 
+    def get_fields(self):
+        fields = super().get_fields()
+        request = self.context.get('request')
+        restaurant = getattr(request, 'restaurant', None) if request else None
+        if restaurant is not None:
+            fields['categories'].child_relation.queryset = Category.objects.filter(
+                menu__restaurant=restaurant
+            )
+        return fields
+
 
 class DishUpdateRequest(serializers.ModelSerializer):
     tags = serializers.SlugRelatedField(
@@ -88,3 +99,13 @@ class DishUpdateRequest(serializers.ModelSerializer):
             'image', 'categories', 'price', *NUTRITION_FIELDS,
             'tags', 'is_active', 'is_available', 'has_variants', 'sort_order',
         ]
+
+    def get_fields(self):
+        fields = super().get_fields()
+        request = self.context.get('request')
+        restaurant = getattr(request, 'restaurant', None) if request else None
+        if restaurant is not None:
+            fields['categories'].child_relation.queryset = Category.objects.filter(
+                menu__restaurant=restaurant
+            )
+        return fields

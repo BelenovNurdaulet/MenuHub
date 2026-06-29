@@ -10,6 +10,12 @@ class Promotion(TimeStampedModel):
         FIXED = 'fixed', 'Фиксированная цена'
         INFO = 'info', 'Информационная'
 
+    restaurant = models.ForeignKey(
+        'restaurants.Restaurant',
+        on_delete=models.CASCADE,
+        related_name='promotions',
+    )
+
     title_ru = models.CharField(max_length=200)
     title_kz = models.CharField(max_length=200, blank=True)
     title_en = models.CharField(max_length=200, blank=True)

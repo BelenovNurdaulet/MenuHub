@@ -5,6 +5,12 @@ from MenuHub.core.models import TimeStampedModel
 
 
 class Menu(TimeStampedModel):
+    restaurant = models.ForeignKey(
+        'restaurants.Restaurant',
+        on_delete=models.CASCADE,
+        related_name='menus',
+    )
+
     name_ru = models.CharField(max_length=100)
     name_kz = models.CharField(max_length=100, blank=True)
     name_en = models.CharField(max_length=100, blank=True)

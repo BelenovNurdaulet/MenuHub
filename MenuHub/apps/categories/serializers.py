@@ -1,6 +1,7 @@
 from rest_framework import serializers
 
 from MenuHub.core.i18n.lang import localized
+from MenuHub.apps.menus.models import Menu
 from MenuHub.apps.menus.serializers import MenuShortResponse
 from .models import Category
 
@@ -45,8 +46,24 @@ class CategoryCreateRequest(serializers.ModelSerializer):
         model = Category
         fields = [*LANG_FIELDS, 'is_active', 'menu']
 
+    def get_fields(self):
+        fields = super().get_fields()
+        request = self.context.get('request')
+        restaurant = getattr(request, 'restaurant', None) if request else None
+        if restaurant is not None:
+            fields['menu'].queryset = Menu.objects.filter(restaurant=restaurant)
+        return fields
+
 
 class CategoryUpdateRequest(serializers.ModelSerializer):
     class Meta:
         model = Category
         fields = [*LANG_FIELDS, 'is_active', 'menu']
+
+    def get_fields(self):
+        fields = super().get_fields()
+        request = self.context.get('request')
+        restaurant = getattr(request, 'restaurant', None) if request else None
+        if restaurant is not None:
+            fields['menu'].queryset = Menu.objects.filter(restaurant=restaurant)
+        return fields

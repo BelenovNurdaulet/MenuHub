@@ -18,7 +18,16 @@ class DishVariantViewSet(viewsets.ModelViewSet):
         return ctx
 
     def get_queryset(self):
-        qs = DishVariant.objects.select_related('dish').prefetch_related('tags').order_by('dish_id', 'sort_order')
+        restaurant = getattr(self.request, 'restaurant', None)
+        if restaurant is None:
+            return DishVariant.objects.none()
+        qs = (
+            DishVariant.objects
+            .filter(dish__restaurant=restaurant)
+            .select_related('dish')
+            .prefetch_related('tags')
+            .order_by('dish_id', 'sort_order')
+        )
         dish_id = self.request.query_params.get('dish')
         if dish_id:
             qs = qs.filter(dish_id=dish_id)

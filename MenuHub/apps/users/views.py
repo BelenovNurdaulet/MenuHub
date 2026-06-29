@@ -4,7 +4,7 @@ from rest_framework.filters import SearchFilter
 from rest_framework.response import Response
 
 from MenuHub.core.http.pagination import StandardPagination
-from MenuHub.core.http.permissions import IsAdmin
+from MenuHub.core.http.permissions import IsAdmin, IsSuperAdmin
 from .models import User
 from .schemas import set_password_schema, user_schema
 from .serializers import SetPasswordRequest, UserCreateRequest, UserListResponse, UserResponse, UserUpdateRequest
@@ -12,12 +12,22 @@ from .serializers import SetPasswordRequest, UserCreateRequest, UserListResponse
 
 @user_schema
 class UserViewSet(viewsets.ModelViewSet):
-    queryset = User.objects.all().order_by('id')
     http_method_names = ['get', 'post', 'patch', 'delete']
-    permission_classes = [IsAdmin]
     pagination_class = StandardPagination
     filter_backends = [SearchFilter]
     search_fields = ['username', 'first_name', 'last_name']
+
+    def get_permissions(self):
+        return [IsAdmin()]
+
+    def get_queryset(self):
+        user = self.request.user
+        if user.is_superuser or user.role == 'superadmin':
+            return User.objects.select_related('restaurant').all().order_by('id')
+        restaurant = getattr(self.request, 'restaurant', None)
+        if restaurant is None:
+            return User.objects.none()
+        return User.objects.filter(restaurant=restaurant).select_related('restaurant').order_by('id')
 
     def get_serializer_class(self):
         if self.action == 'list':
@@ -29,6 +39,10 @@ class UserViewSet(viewsets.ModelViewSet):
         if self.action == 'set_password':
             return SetPasswordRequest
         return UserResponse
+
+    def perform_create(self, serializer):
+        restaurant = getattr(self.request, 'restaurant', None)
+        serializer.save(restaurant=restaurant)
 
     @set_password_schema
     @action(detail=True, methods=['post'], url_path='set-password')

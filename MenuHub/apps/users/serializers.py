@@ -11,10 +11,21 @@ class UserListResponse(serializers.ModelSerializer):
 
 
 class UserResponse(serializers.ModelSerializer):
+    restaurant_slug = serializers.SerializerMethodField()
+
     class Meta:
         model = User
-        fields = ['id', 'username', 'first_name', 'last_name', 'role', 'is_active', 'created_at', 'updated_at']
-        read_only_fields = ['id', 'created_at', 'updated_at']
+        fields = [
+            'id', 'username', 'first_name', 'last_name',
+            'role', 'is_active', 'restaurant_slug',
+            'created_at', 'updated_at',
+        ]
+        read_only_fields = ['id', 'restaurant_slug', 'created_at', 'updated_at']
+
+    def get_restaurant_slug(self, obj):
+        if obj.restaurant_id:
+            return obj.restaurant.slug
+        return None
 
 
 class UserCreateRequest(serializers.ModelSerializer):

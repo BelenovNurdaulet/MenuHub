@@ -2,6 +2,7 @@ from rest_framework import viewsets
 from rest_framework.filters import SearchFilter
 from rest_framework.permissions import AllowAny
 
+from MenuHub.core.http.mixins import TenantViewSetMixin
 from MenuHub.core.http.pagination import StandardPagination
 from MenuHub.core.http.permissions import IsAdmin
 from MenuHub.core.i18n.lang import get_lang
@@ -11,7 +12,7 @@ from .serializers import MenuCreateRequest, MenuListResponse, MenuResponse, Menu
 
 
 @menu_schema
-class MenuViewSet(viewsets.ModelViewSet):
+class MenuViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
     queryset = Menu.objects.all()
     http_method_names = ['get', 'post', 'patch', 'delete']
     pagination_class = StandardPagination

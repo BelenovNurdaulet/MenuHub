@@ -2,6 +2,7 @@ from rest_framework import viewsets
 from rest_framework.filters import SearchFilter
 from rest_framework.permissions import AllowAny
 
+from MenuHub.core.http.mixins import TenantViewSetMixin
 from MenuHub.core.http.pagination import StandardPagination
 from MenuHub.core.http.permissions import IsAdmin
 from MenuHub.core.i18n.lang import get_lang
@@ -11,7 +12,8 @@ from ..serializers import DishCreateRequest, DishListResponse, DishResponse, Dis
 
 
 @dish_schema
-class DishViewSet(viewsets.ModelViewSet):
+class DishViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
+    queryset = Dish.objects.all()
     http_method_names = ['get', 'post', 'patch', 'delete']
     pagination_class = StandardPagination
     filter_backends = [SearchFilter]
@@ -26,7 +28,8 @@ class DishViewSet(viewsets.ModelViewSet):
         return ctx
 
     def get_queryset(self):
-        qs = Dish.objects.prefetch_related('variants', 'categories', 'tags').all()
+        # super() проходит через TenantViewSetMixin → фильтрует по restaurant
+        qs = super().get_queryset().prefetch_related('variants', 'categories', 'tags')
         tag = self.request.query_params.get('tag')
         if tag:
             qs = qs.filter(tags__slug=tag).distinct()

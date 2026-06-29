@@ -1,6 +1,7 @@
 from rest_framework import viewsets
 from rest_framework.permissions import AllowAny
 
+from MenuHub.core.http.mixins import TenantViewSetMixin
 from MenuHub.core.http.pagination import StandardPagination
 from MenuHub.core.http.permissions import IsAdmin
 from MenuHub.core.i18n.lang import get_lang
@@ -15,7 +16,7 @@ from ..serializers import (
 
 
 @request_type_schema
-class TableRequestTypeViewSet(viewsets.ModelViewSet):
+class TableRequestTypeViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
     queryset = TableRequestType.objects.all().order_by('code')
     http_method_names = ['get', 'post', 'patch', 'delete']
     pagination_class = StandardPagination
