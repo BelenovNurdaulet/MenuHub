@@ -22,6 +22,6 @@ urlpatterns = [
     # Глобальные маршруты (не привязаны к ресторану)
     path('api/auth/', include('MenuHub.apps.authentication.urls')),
     path('api/restaurants/', include('MenuHub.apps.restaurants.urls')),
-    # Tenant-маршруты: /api/<restaurant_slug>/...
-    path('api/<slug:restaurant_slug>/', include(tenant_urlpatterns)),
+    # Tenant-маршруты: /api/<restaurant_uuid>/...
+    path('api/<uuid:restaurant_id>/', include(tenant_urlpatterns)),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

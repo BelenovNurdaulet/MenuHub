@@ -96,6 +96,8 @@ STATIC_URL = 'static/'
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
+# Используется только для Django-internal моделей (sessions, admin logs и т.д.)
+# Все бизнес-модели используют явный UUID PK через BaseModel
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 AUTH_USER_MODEL = 'users.User'

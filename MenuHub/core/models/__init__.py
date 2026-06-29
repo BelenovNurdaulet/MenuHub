@@ -1,5 +1,3 @@
-from .base import TimeStampedModel
+from .base import BaseModel
 
-__all__ = [
-    "TimeStampedModel",
-]
+__all__ = ['BaseModel']

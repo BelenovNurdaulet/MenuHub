@@ -1,9 +1,9 @@
 from django.db import models
 
-from MenuHub.core.models import TimeStampedModel
+from MenuHub.core.models import BaseModel
 
 
-class TableRequestType(TimeStampedModel):
+class TableRequestType(BaseModel):
     restaurant = models.ForeignKey(
         'restaurants.Restaurant',
         on_delete=models.CASCADE,

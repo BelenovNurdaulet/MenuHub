@@ -3,7 +3,7 @@ import string
 
 from django.db import IntegrityError, models, transaction
 
-from MenuHub.core.models import TimeStampedModel
+from MenuHub.core.models import BaseModel
 
 
 def generate_token():
@@ -11,7 +11,7 @@ def generate_token():
     return ''.join(secrets.choice(alphabet) for _ in range(8))
 
 
-class Table(TimeStampedModel):
+class Table(BaseModel):
     restaurant = models.ForeignKey(
         'restaurants.Restaurant',
         on_delete=models.CASCADE,

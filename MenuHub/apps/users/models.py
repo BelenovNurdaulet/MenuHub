@@ -1,7 +1,9 @@
+import uuid
+
 from django.contrib.auth.models import AbstractUser, BaseUserManager
 from django.db import models
 
-from MenuHub.core.models import TimeStampedModel
+from MenuHub.core.models import BaseModel
 
 
 class UserManager(BaseUserManager):
@@ -20,7 +22,10 @@ class UserManager(BaseUserManager):
         return self.create_user(username, password, **extra_fields)
 
 
-class User(TimeStampedModel, AbstractUser):
+class User(BaseModel, AbstractUser):
+    # Явно переопределяем id, чтобы перебить AutoField из AbstractUser
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+
     class Role(models.TextChoices):
         SUPERADMIN = 'superadmin', 'SuperAdmin'
         ADMIN = 'admin', 'Admin'

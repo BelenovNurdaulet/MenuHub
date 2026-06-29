@@ -1,9 +1,9 @@
 from django.db import models
 
-from MenuHub.core.models import TimeStampedModel
+from MenuHub.core.models import BaseModel
 
 
-class Restaurant(TimeStampedModel):
+class Restaurant(BaseModel):
     name = models.CharField(max_length=100)
     slug = models.SlugField(max_length=50, unique=True)
     description = models.TextField(blank=True)

@@ -1,11 +1,11 @@
 from django.db import models
 
-from MenuHub.core.models import TimeStampedModel
+from MenuHub.core.models import BaseModel
 from .dish import Dish
 from .tag import Tag
 
 
-class DishVariant(TimeStampedModel):
+class DishVariant(BaseModel):
     dish = models.ForeignKey(Dish, on_delete=models.CASCADE, related_name='variants')
 
     name_ru = models.CharField(max_length=100)

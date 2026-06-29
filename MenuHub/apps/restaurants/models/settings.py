@@ -1,8 +1,10 @@
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 
+from MenuHub.core.models import BaseModel
 
-class RestaurantSettings(models.Model):
+
+class RestaurantSettings(BaseModel):
     restaurant = models.OneToOneField(
         'restaurants.Restaurant',
         on_delete=models.CASCADE,

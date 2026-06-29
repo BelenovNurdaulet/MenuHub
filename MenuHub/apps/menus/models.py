@@ -1,10 +1,10 @@
 from django.db import models
 from django.utils import timezone
 
-from MenuHub.core.models import TimeStampedModel
+from MenuHub.core.models import BaseModel
 
 
-class Menu(TimeStampedModel):
+class Menu(BaseModel):
     restaurant = models.ForeignKey(
         'restaurants.Restaurant',
         on_delete=models.CASCADE,

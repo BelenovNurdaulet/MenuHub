@@ -1,10 +1,10 @@
 from django.db import models
 from django.utils import timezone
 
-from MenuHub.core.models import TimeStampedModel
+from MenuHub.core.models import BaseModel
 
 
-class Promotion(TimeStampedModel):
+class Promotion(BaseModel):
     class DiscountType(models.TextChoices):
         PERCENTAGE = 'percentage', 'Процент'
         FIXED = 'fixed', 'Фиксированная цена'

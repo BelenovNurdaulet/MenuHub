@@ -17,6 +17,7 @@ class DishVariantListResponse(serializers.ModelSerializer):
     class Meta:
         model = DishVariant
         fields = ['id', 'name', 'price', 'tags', 'is_available', 'sort_order']
+        read_only_fields = ['id']
 
 
 class DishVariantResponse(serializers.ModelSerializer):
@@ -25,6 +26,7 @@ class DishVariantResponse(serializers.ModelSerializer):
     class Meta:
         model = DishVariant
         fields = ['id', *NAME_LANG_FIELDS, 'price', *NUTRITION_FIELDS, 'tags', 'is_available', 'sort_order']
+        read_only_fields = ['id']
 
 
 class DishVariantCreateRequest(serializers.ModelSerializer):

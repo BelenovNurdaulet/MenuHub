@@ -1,11 +1,11 @@
 from django.db import models
 
 from MenuHub.apps.categories.models import Category
-from MenuHub.core.models import TimeStampedModel
+from MenuHub.core.models import BaseModel
 from .tag import Tag
 
 
-class Dish(TimeStampedModel):
+class Dish(BaseModel):
     restaurant = models.ForeignKey(
         'restaurants.Restaurant',
         on_delete=models.CASCADE,

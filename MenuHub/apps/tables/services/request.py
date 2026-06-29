@@ -1,3 +1,5 @@
+import uuid
+
 from ..models import Table, TableRequest, TableRequestType
 
 
@@ -23,7 +25,7 @@ class TableRequestService:
         return TableRequest.objects.create(table=table, request_type=request_type, comment=comment)
 
     @staticmethod
-    def update_status(pk: int, status: str, restaurant=None) -> TableRequest:
+    def update_status(pk: uuid.UUID, status: str, restaurant=None) -> TableRequest:
         qs = TableRequest.objects.select_related('table', 'request_type')
         if restaurant is not None:
             qs = qs.filter(table__restaurant=restaurant)
