@@ -2,7 +2,7 @@ from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 
 
-class Settings(models.Model):
+class RestaurantSettings(models.Model):
     restaurant = models.OneToOneField(
         'restaurants.Restaurant',
         on_delete=models.CASCADE,
@@ -21,4 +21,4 @@ class Settings(models.Model):
     )
 
     class Meta:
-        verbose_name = 'Settings'
+        verbose_name = 'Restaurant Settings'

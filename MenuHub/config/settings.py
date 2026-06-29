@@ -31,7 +31,6 @@ INSTALLED_APPS = [
     'MenuHub.apps.dishes.apps.DishesConfig',
     'MenuHub.apps.menus.apps.MenusConfig',
     'MenuHub.apps.promotions.apps.PromotionsConfig',
-    'MenuHub.apps.settings.apps.SettingsConfig',
     'MenuHub.apps.tables.apps.TablesConfig',
 ]
 

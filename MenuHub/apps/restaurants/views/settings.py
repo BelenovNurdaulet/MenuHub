@@ -4,9 +4,9 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from MenuHub.core.http.permissions import IsAdmin
-from .models import Settings
-from .schemas import get_schema, patch_schema
-from .serializers import SettingsResponse, SettingsUpdateRequest
+from ..models import RestaurantSettings
+from ..schemas import get_schema, patch_schema
+from ..serializers import SettingsResponse, SettingsUpdateRequest
 
 
 class SettingsView(APIView):
@@ -30,7 +30,7 @@ class SettingsView(APIView):
         restaurant, err = self._get_restaurant(request)
         if err:
             return err
-        settings, _ = Settings.objects.get_or_create(restaurant=restaurant)
+        settings, _ = RestaurantSettings.objects.get_or_create(restaurant=restaurant)
         return Response(SettingsResponse(settings).data)
 
     @patch_schema
@@ -38,7 +38,7 @@ class SettingsView(APIView):
         restaurant, err = self._get_restaurant(request)
         if err:
             return err
-        settings, _ = Settings.objects.get_or_create(restaurant=restaurant)
+        settings, _ = RestaurantSettings.objects.get_or_create(restaurant=restaurant)
         serializer = SettingsUpdateRequest(settings, data=request.data, partial=True)
         serializer.is_valid(raise_exception=True)
         serializer.save()

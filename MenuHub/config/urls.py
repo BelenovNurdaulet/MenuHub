@@ -3,6 +3,8 @@ from django.conf.urls.static import static
 from django.urls import include, path
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
+from MenuHub.apps.restaurants.views import SettingsView
+
 # URL-паттерны, специфичные для конкретного ресторана
 tenant_urlpatterns = [
     path('users/', include('MenuHub.apps.users.urls')),
@@ -11,7 +13,7 @@ tenant_urlpatterns = [
     path('dishes/', include('MenuHub.apps.dishes.urls')),
     path('promotions/', include('MenuHub.apps.promotions.urls')),
     path('tables/', include('MenuHub.apps.tables.urls')),
-    path('settings/', include('MenuHub.apps.settings.urls')),
+    path('settings/', SettingsView.as_view(), name='settings'),
 ]
 
 urlpatterns = [

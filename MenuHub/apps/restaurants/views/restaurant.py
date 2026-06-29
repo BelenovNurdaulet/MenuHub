@@ -2,9 +2,9 @@ from rest_framework import viewsets
 
 from MenuHub.core.http.pagination import StandardPagination
 from MenuHub.core.http.permissions import IsSuperAdmin
-from .models import Restaurant
-from .schemas import restaurant_schema
-from .serializers import (
+from ..models import Restaurant
+from ..schemas import restaurant_schema
+from ..serializers import (
     RestaurantCreateRequest,
     RestaurantListResponse,
     RestaurantResponse,

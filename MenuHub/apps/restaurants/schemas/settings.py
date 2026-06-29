@@ -1,17 +1,17 @@
 from drf_spectacular.utils import OpenApiResponse, extend_schema
 
 from MenuHub.core.http.serializers import DetailResponse
-from .serializers import SettingsResponse, SettingsUpdateRequest
+from ..serializers import SettingsResponse, SettingsUpdateRequest
 
 get_schema = extend_schema(
     tags=['Settings'],
-    summary='Получить настройки',
+    summary='Получить настройки ресторана',
     responses={200: SettingsResponse},
 )
 
 patch_schema = extend_schema(
     tags=['Settings'],
-    summary='Обновить настройки',
+    summary='Обновить настройки ресторана',
     request=SettingsUpdateRequest,
     responses={
         200: SettingsResponse,
