@@ -1,5 +1,3 @@
-import uuid
-
 from django.contrib.auth.models import AbstractUser, BaseUserManager
 from django.db import models
 
@@ -23,8 +21,6 @@ class UserManager(BaseUserManager):
 
 
 class User(BaseModel, AbstractUser):
-    # Явно переопределяем id, чтобы перебить AutoField из AbstractUser
-    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
 
     class Role(models.TextChoices):
         SUPERADMIN = 'superadmin', 'SuperAdmin'

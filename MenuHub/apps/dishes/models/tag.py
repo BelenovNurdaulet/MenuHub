@@ -1,5 +1,3 @@
-import uuid
-
 from django.db import models
 
 
@@ -27,9 +25,6 @@ class TagCode(models.TextChoices):
 
 
 class Tag(models.Model):
-    # UUID PK для консистентности, но доступ всегда через slug
-    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-
     slug = models.CharField(
         max_length=50,
         choices=TagCode.choices,
