@@ -1,3 +1,5 @@
+import re
+
 from django.conf import settings
 from django.middleware.csrf import CsrfViewMiddleware
 from rest_framework import exceptions
@@ -24,6 +26,22 @@ class _CSRFCheck(CsrfViewMiddleware):
 
     def _reject(self, request, reason):
         return reason
+
+    def _origin_verified(self, request):
+        if super()._origin_verified(request):
+            return True
+        # Django 4+ сверяет заголовок Origin с CSRF_TRUSTED_ORIGINS всегда, когда он
+        # присутствует (для любого кросс-origin запроса, независимо от HTTP/HTTPS) —
+        # а CSRF_TRUSTED_ORIGINS в dev не задаётся (только в прод-ветке через явный
+        # CORS_ALLOWED_ORIGINS, см. settings.py), плюс он не умеет матчить произвольный
+        # порт. В DEBUG донастраиваем той же regex-логикой, что уже используется для
+        # CORS (localhost/127.0.0.1/приватный LAN на любом порту) — только для локальной
+        # разработки, в проде эта ветка не задействуется (DEBUG=False).
+        if settings.DEBUG:
+            origin = request.META.get('HTTP_ORIGIN', '')
+            patterns = getattr(settings, 'CORS_ALLOWED_ORIGIN_REGEXES', [])
+            return any(re.match(pattern, origin) for pattern in patterns)
+        return False
 
 
 def _enforce_csrf(request) -> None:

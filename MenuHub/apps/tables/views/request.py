@@ -1,6 +1,7 @@
 from rest_framework import status, viewsets
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
+from rest_framework.throttling import ScopedRateThrottle
 
 from MenuHub.core.http.pagination import StandardPagination
 from MenuHub.core.i18n.lang import get_lang
@@ -26,6 +27,14 @@ class TableRequestViewSet(viewsets.GenericViewSet):
         if self.action == 'create':
             return [AllowAny()]
         return [IsAuthenticated()]
+
+    def get_throttles(self):
+        # Только create анонимный (AllowAny) — list/partial_update уже под
+        # IsAuthenticated (админ), их троттлить нет смысла.
+        if self.action == 'create':
+            self.throttle_scope = 'table_request_create'
+            return [ScopedRateThrottle()]
+        return []
 
     @list_schema
     def list(self, request, *args, **kwargs):

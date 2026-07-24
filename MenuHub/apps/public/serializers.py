@@ -7,17 +7,20 @@
 языковые варианты сразу. Так кеш общий для всех посетителей независимо от их языка
 (один ключ на ресторан вместо трёх), а выбор языка отображения — задача клиента.
 
-DishSchedule (расписание доступности блюда по времени суток) в payload сознательно
-не включён — это фича с оценкой в реальном времени, которая плохо сочетается с
-кешированием payload'а на несколько минут; требует отдельного проектирования, а не
-тихого приближения здесь.
+DishSchedule (расписание доступности блюда по времени суток) отдаётся как есть (сырые
+правила по дням недели) — само решение "доступно ли блюдо прямо сейчас" в payload не
+считается и не кешируется, а вычисляется на клиенте от текущего времени устройства (см.
+apps/client entities/dish/lib/resolveDishScheduleStatus.ts), той же схемой, что уже
+используется для часов работы ресторана (resolveTodayWorkingHours). Так кеш на несколько
+минут не создаёт рассинхрон: правила расписания меняются редко (инвалидация кеша уже
+покрывает запись), а "сейчас" пересчитывается на каждый рендер без всякого кеша.
 """
 from __future__ import annotations
 
 from rest_framework import serializers
 
 from MenuHub.apps.categories.models import Category
-from MenuHub.apps.dishes.models import Dish, DishVariant
+from MenuHub.apps.dishes.models import Dish, DishSchedule, DishVariant
 from MenuHub.apps.menus.models import Menu
 from MenuHub.apps.promotions.models import Promotion
 from MenuHub.apps.promotions.services import compute_effective_price, resolve_promotions_for_dishes
@@ -123,8 +126,20 @@ class PublicDishVariantResponse(serializers.ModelSerializer):
         fields = ['id', *NAME_LANG_FIELDS, *PRICE_FIELDS, 'sort_order']
 
 
+class PublicDishScheduleResponse(serializers.ModelSerializer):
+    class Meta:
+        model = DishSchedule
+        fields = ['weekday', 'mode', 'starts_at', 'ends_at']
+
+
 class PublicDishResponse(serializers.ModelSerializer):
     variants = PublicDishVariantResponse(many=True, read_only=True)
+    # Сырые правила по дням недели — источник для entities/restaurant в build_menu_payload()
+    # не обеспечивает наличие всех 7 дней (см. DishScheduleView.ensure_dish_schedule,
+    # которая наполняет их только когда админ открывает вкладку расписания в форме блюда);
+    # отсутствующий день на клиенте трактуется как "без ограничения" — тот же дефолт, что и
+    # у отсутствующей строки в модели (Mode.ALL_DAY).
+    schedule = PublicDishScheduleResponse(many=True, read_only=True)
     tags = serializers.SlugRelatedField(many=True, slug_field='slug', read_only=True)
     marketing_labels = serializers.SlugRelatedField(many=True, slug_field='slug', read_only=True)
     active_promotion = serializers.SerializerMethodField()
@@ -145,7 +160,7 @@ class PublicDishResponse(serializers.ModelSerializer):
             'image', *PRICE_FIELDS, 'effective_price', *NUTRITION_FIELDS,
             'tags', 'marketing_labels',
             'is_available', 'is_recommended', 'is_coming_soon', 'has_variants',
-            'sort_order', 'variants', 'active_promotion',
+            'sort_order', 'variants', 'active_promotion', 'schedule',
         ]
 
 
@@ -172,7 +187,7 @@ def build_menu_payload(restaurant: Restaurant) -> dict:
                 Dish.objects.filter(
                     restaurant=restaurant, categories=category, is_active=True,
                 )
-                .prefetch_related('variants', 'categories', 'tags', 'marketing_labels')
+                .prefetch_related('variants', 'categories', 'tags', 'marketing_labels', 'schedule')
                 .order_by('sort_order', 'name_ru')
             )
             dishes_by_category[category.id] = dishes
