@@ -3,6 +3,7 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from MenuHub.core.cache.public import refresh_restaurant_public_cache
 from MenuHub.core.http.permissions import IsAdmin
 from ..models import RestaurantSettings
 from ..schemas import get_schema, patch_schema
@@ -46,6 +47,7 @@ class RestaurantSettingsView(APIView):
         serializer = SettingsUpdateRequest(settings, data=request.data, partial=True)
         serializer.is_valid(raise_exception=True)
         serializer.save()
+        refresh_restaurant_public_cache(restaurant)
         return Response(
             SettingsResponse(serializer.instance, context={'request': request}).data
         )

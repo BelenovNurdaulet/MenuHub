@@ -1,6 +1,7 @@
 from rest_framework import viewsets
 from rest_framework.permissions import AllowAny
 
+from MenuHub.core.cache.public import refresh_restaurant_public_cache
 from MenuHub.core.http.permissions import IsAdmin
 from MenuHub.core.i18n.lang import get_lang
 from ..models import DishVariant
@@ -43,3 +44,16 @@ class DishVariantViewSet(viewsets.ModelViewSet):
         if self.action == 'partial_update':
             return DishVariantUpdateRequest
         return DishVariantResponse
+
+    def perform_create(self, serializer):
+        instance = serializer.save()
+        refresh_restaurant_public_cache(instance.dish.restaurant)
+
+    def perform_update(self, serializer):
+        instance = serializer.save()
+        refresh_restaurant_public_cache(instance.dish.restaurant)
+
+    def perform_destroy(self, instance):
+        restaurant = instance.dish.restaurant
+        instance.delete()
+        refresh_restaurant_public_cache(restaurant)

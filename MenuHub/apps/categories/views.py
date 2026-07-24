@@ -2,6 +2,7 @@ from rest_framework import viewsets
 from rest_framework.filters import SearchFilter
 from rest_framework.permissions import AllowAny
 
+from MenuHub.core.cache.public import refresh_restaurant_public_cache
 from MenuHub.core.http.pagination import StandardPagination
 from MenuHub.core.http.permissions import IsAdmin
 from MenuHub.core.i18n.lang import get_lang
@@ -41,3 +42,16 @@ class CategoryViewSet(viewsets.ModelViewSet):
         if self.action == 'partial_update':
             return CategoryUpdateRequest
         return CategoryResponse
+
+    def perform_create(self, serializer):
+        instance = serializer.save()
+        refresh_restaurant_public_cache(instance.menu.restaurant)
+
+    def perform_update(self, serializer):
+        instance = serializer.save()
+        refresh_restaurant_public_cache(instance.menu.restaurant)
+
+    def perform_destroy(self, instance):
+        restaurant = instance.menu.restaurant
+        instance.delete()
+        refresh_restaurant_public_cache(restaurant)

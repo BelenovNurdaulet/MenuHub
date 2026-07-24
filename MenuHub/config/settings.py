@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     'MenuHub.apps.menus.apps.MenusConfig',
     'MenuHub.apps.promotions.apps.PromotionsConfig',
     'MenuHub.apps.tables.apps.TablesConfig',
+    'MenuHub.apps.public.apps.PublicConfig',
 ]
 
 MIDDLEWARE = [
@@ -97,6 +98,7 @@ USE_I18N = True
 USE_TZ = True
 
 STATIC_URL = 'static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
@@ -120,6 +122,10 @@ REST_FRAMEWORK = {
     'DEFAULT_THROTTLE_RATES': {
         'auth_login': '10/min',
         'auth_refresh': '30/min',
+        # Публичные /api/public/<slug>/{profile,menu}/ — щедрее логина, т.к. это
+        # легитимный высокочастотный трафик (посетители одного ресторана на общем
+        # Wi-Fi делят один внешний IP), но всё ещё ограничено против скрейпинга.
+        'public_read': '120/min',
     },
 }
 
@@ -144,6 +150,24 @@ else:
     ]
     # В dev — plain HTTP, Django пропускает Referer-проверку CSRF для не-HTTPS запросов,
     # так что CSRF_TRUSTED_ORIGINS тут не нужен.
+
+REDIS_URL = os.environ.get('REDIS_URL', 'redis://localhost:6379/1')
+
+CACHES = {
+    'default': {
+        'BACKEND': 'django_redis.cache.RedisCache',
+        'LOCATION': REDIS_URL,
+        'OPTIONS': {
+            'CLIENT_CLASS': 'django_redis.client.DefaultClient',
+        },
+        # Общий кеш между воркерами gunicorn/инстансами — важно не только для публичного
+        # payload'а меню (core/cache/public.py), но и для DRF ScopedRateThrottle на
+        # /api/auth/login|refresh: счётчики троттлинга живут в этом же CACHES['default'],
+        # и без общего backend'а (LocMemCache по умолчанию) лимит считался бы отдельно
+        # в каждом воркере.
+        'TIMEOUT': 300,
+    },
+}
 
 SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(minutes=60),

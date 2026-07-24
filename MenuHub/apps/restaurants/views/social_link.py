@@ -3,6 +3,7 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from MenuHub.core.cache.public import refresh_restaurant_public_cache
 from MenuHub.core.http.permissions import IsAdmin
 from ..models import RestaurantSocialLink
 from ..schemas import social_links_get_schema, social_links_patch_schema
@@ -60,4 +61,5 @@ class RestaurantSocialLinksView(APIView):
             RestaurantSocialLink.objects.update_or_create(
                 restaurant=restaurant, platform=platform, defaults=item,
             )
+        refresh_restaurant_public_cache(restaurant)
         return Response(SocialLinkResponse(ordered_social_links(restaurant), many=True).data)

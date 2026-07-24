@@ -2,7 +2,7 @@ import re
 
 from django.http import JsonResponse
 
-_NON_TENANT_SEGMENTS = frozenset({'auth', 'restaurants', 'schema', 'docs'})
+_NON_TENANT_SEGMENTS = frozenset({'auth', 'restaurants', 'schema', 'docs', 'public'})
 _INT_SEGMENT_RE = re.compile(r'^/api/(\d+)(?:/|$)')
 _WORD_SEGMENT_RE = re.compile(r'^/api/([^/]+)(?:/|$)')
 
@@ -12,8 +12,8 @@ class TenantMiddleware:
     Определяет текущий ресторан по целочисленному ID в URL /api/<restaurant_id>/...
     и устанавливает request.restaurant.
 
-    Глобальные маршруты /api/auth/, /api/restaurants/, /api/schema/, /api/docs/
-    не являются tenant-маршрутами — request.restaurant остаётся None.
+    Глобальные маршруты /api/auth/, /api/restaurants/, /api/schema/, /api/docs/,
+    /api/public/ не являются tenant-маршрутами — request.restaurant остаётся None.
     """
 
     def __init__(self, get_response):
