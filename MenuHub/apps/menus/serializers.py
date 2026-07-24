@@ -48,13 +48,27 @@ class MenuResponse(serializers.ModelSerializer):
         read_only_fields = ['id', 'is_currently_active', 'created_at', 'updated_at']
 
 
+DESCRIPTION_MAX_LENGTH = 500
+
+
 class MenuCreateRequest(serializers.ModelSerializer):
+    description_ru = serializers.CharField(
+        max_length=DESCRIPTION_MAX_LENGTH, required=False, allow_blank=True,
+    )
+    description_kz = serializers.CharField(
+        max_length=DESCRIPTION_MAX_LENGTH, required=False, allow_blank=True,
+    )
+    description_en = serializers.CharField(
+        max_length=DESCRIPTION_MAX_LENGTH, required=False, allow_blank=True,
+    )
+
     class Meta:
         model = Menu
         fields = [
-            *LANG_FIELDS, *DESCRIPTION_LANG_FIELDS,
+            'id', *LANG_FIELDS, *DESCRIPTION_LANG_FIELDS,
             'image', 'is_active', 'start_date', 'end_date', 'sort_order',
         ]
+        read_only_fields = ['id']
 
     def validate(self, attrs):
         start_date = attrs.get('start_date')
@@ -67,6 +81,16 @@ class MenuCreateRequest(serializers.ModelSerializer):
 
 
 class MenuUpdateRequest(serializers.ModelSerializer):
+    description_ru = serializers.CharField(
+        max_length=DESCRIPTION_MAX_LENGTH, required=False, allow_blank=True,
+    )
+    description_kz = serializers.CharField(
+        max_length=DESCRIPTION_MAX_LENGTH, required=False, allow_blank=True,
+    )
+    description_en = serializers.CharField(
+        max_length=DESCRIPTION_MAX_LENGTH, required=False, allow_blank=True,
+    )
+
     class Meta:
         model = Menu
         fields = [

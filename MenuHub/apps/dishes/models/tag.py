@@ -2,18 +2,17 @@ from django.db import models
 
 
 class TagCode(models.TextChoices):
+    """Характеристики блюда (состав/диета/температура) — не путать с MarketingLabelCode:
+    маркетинговые ярлыки ("Хит", "Новинка" и т.п.) выделены в отдельную модель
+    MarketingLabel, т.к. у них другое назначение, логика использования и, потенциально,
+    отображение в интерфейсе."""
+
     SPICY = 'spicy'
     HALAL = 'halal'
     VEGETARIAN = 'vegetarian'
     VEGAN = 'vegan'
     GLUTEN_FREE = 'gluten_free'
     LACTOSE_FREE = 'lactose_free'
-
-    NEW = 'new'
-    HIT = 'hit'
-    CHEF_CHOICE = 'chef_choice'
-    SEASONAL = 'seasonal'
-    RECOMMENDED = 'recommended'
 
     COLD = 'cold'
     HOT = 'hot'

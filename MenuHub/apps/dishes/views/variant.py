@@ -25,15 +25,11 @@ class DishVariantViewSet(viewsets.ModelViewSet):
             DishVariant.objects
             .filter(dish__restaurant=restaurant)
             .select_related('dish')
-            .prefetch_related('tags')
             .order_by('dish_id', 'sort_order')
         )
         dish_id = self.request.query_params.get('dish')
         if dish_id:
             qs = qs.filter(dish_id=dish_id)
-        tag = self.request.query_params.get('tag')
-        if tag:
-            qs = qs.filter(tags__slug=tag).distinct()
         return qs
 
     def get_permissions(self):

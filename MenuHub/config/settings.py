@@ -11,7 +11,12 @@ SECRET_KEY = os.environ.get(
 
 DEBUG = os.environ.get('DJANGO_DEBUG', 'True') == 'True'
 
-ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', 'localhost').split(',')
+_allowed_hosts_env = os.environ.get('ALLOWED_HOSTS', '')
+if _allowed_hosts_env:
+    ALLOWED_HOSTS = [h.strip() for h in _allowed_hosts_env.split(',')]
+else:
+    # В dev пускаем с любого хоста (в т.ч. по LAN IP с телефона), в проде ALLOWED_HOSTS обязателен через env.
+    ALLOWED_HOSTS = ['*'] if DEBUG else []
 
 INSTALLED_APPS = [
     'corsheaders',
@@ -110,17 +115,35 @@ REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': [
         'rest_framework.permissions.IsAuthenticated',
     ],
+    # Скоупы применяются точечно через throttle_scope на вьюхах (сейчас — login/refresh);
+    # без явного throttle_classes на вьюхе троттлинг не действует.
+    'DEFAULT_THROTTLE_RATES': {
+        'auth_login': '10/min',
+        'auth_refresh': '30/min',
+    },
 }
 
 COOKIE_SECURE = os.environ.get('COOKIE_SECURE', 'False') == 'True'
 
-# CORS — все localhost-порты разрешены в dev, в prod задаётся через env
+# CORS — в dev разрешены localhost и любой приватный LAN-адрес (доступ с телефона/др.
+# устройства по Wi-Fi: 192.168.x.x, 10.x.x.x, 172.16-31.x.x), в prod задаётся через env.
 CORS_ALLOW_CREDENTIALS = True
 _cors_origins_env = os.environ.get('CORS_ALLOWED_ORIGINS', '')
 if _cors_origins_env:
     CORS_ALLOWED_ORIGINS = [o.strip() for o in _cors_origins_env.split(',')]
+    # Нужно для CSRF-проверки (см. core/security/jwt.py): в проде фронт и бэк на разных
+    # origin'ах, и Django сверяет Referer с этим списком для HTTPS-запросов.
+    CSRF_TRUSTED_ORIGINS = CORS_ALLOWED_ORIGINS
 else:
-    CORS_ALLOWED_ORIGIN_REGEXES = [r'^http://localhost:\d+$']
+    CORS_ALLOWED_ORIGIN_REGEXES = [
+        r'^http://localhost:\d+$',
+        r'^http://127\.0\.0\.1:\d+$',
+        r'^http://192\.168\.\d{1,3}\.\d{1,3}:\d+$',
+        r'^http://10\.\d{1,3}\.\d{1,3}\.\d{1,3}:\d+$',
+        r'^http://172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}:\d+$',
+    ]
+    # В dev — plain HTTP, Django пропускает Referer-проверку CSRF для не-HTTPS запросов,
+    # так что CSRF_TRUSTED_ORIGINS тут не нужен.
 
 SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(minutes=60),

@@ -7,6 +7,8 @@ from MenuHub.core.http.permissions import IsAdmin
 from ..models import RestaurantSettings
 from ..schemas import get_schema, patch_schema
 from ..serializers import SettingsResponse, SettingsUpdateRequest
+from .working_hours import ensure_working_hours
+from .social_link import ensure_social_links
 
 
 class RestaurantSettingsView(APIView):
@@ -26,15 +28,17 @@ class RestaurantSettingsView(APIView):
         return restaurant, None
 
     @get_schema
-    def get(self, request):
+    def get(self, request, restaurant_id=None):
         restaurant, err = self._get_restaurant(request)
         if err:
             return err
         settings, _ = RestaurantSettings.objects.get_or_create(restaurant=restaurant)
-        return Response(SettingsResponse(settings).data)
+        ensure_working_hours(restaurant)
+        ensure_social_links(restaurant)
+        return Response(SettingsResponse(settings, context={'request': request}).data)
 
     @patch_schema
-    def patch(self, request):
+    def patch(self, request, restaurant_id=None):
         restaurant, err = self._get_restaurant(request)
         if err:
             return err
@@ -42,4 +46,6 @@ class RestaurantSettingsView(APIView):
         serializer = SettingsUpdateRequest(settings, data=request.data, partial=True)
         serializer.is_valid(raise_exception=True)
         serializer.save()
-        return Response(SettingsResponse(serializer.instance).data)
+        return Response(
+            SettingsResponse(serializer.instance, context={'request': request}).data
+        )

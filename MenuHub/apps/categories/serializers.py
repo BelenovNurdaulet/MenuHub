@@ -28,7 +28,7 @@ class CategoryListResponse(serializers.ModelSerializer):
 
     class Meta:
         model = Category
-        fields = ['id', 'name', 'is_active', 'menu']
+        fields = ['id', 'name', 'is_active', 'menu', 'sort_order']
         read_only_fields = ['id']
 
 
@@ -37,14 +37,15 @@ class CategoryResponse(serializers.ModelSerializer):
 
     class Meta:
         model = Category
-        fields = ['id', *LANG_FIELDS, 'is_active', 'menu', 'created_at', 'updated_at']
+        fields = ['id', *LANG_FIELDS, 'is_active', 'menu', 'sort_order', 'created_at', 'updated_at']
         read_only_fields = ['id', 'created_at', 'updated_at']
 
 
 class CategoryCreateRequest(serializers.ModelSerializer):
     class Meta:
         model = Category
-        fields = [*LANG_FIELDS, 'is_active', 'menu']
+        fields = ['id', *LANG_FIELDS, 'is_active', 'menu', 'sort_order']
+        read_only_fields = ['id']
 
     def get_fields(self):
         fields = super().get_fields()
@@ -58,7 +59,7 @@ class CategoryCreateRequest(serializers.ModelSerializer):
 class CategoryUpdateRequest(serializers.ModelSerializer):
     class Meta:
         model = Category
-        fields = [*LANG_FIELDS, 'is_active', 'menu']
+        fields = [*LANG_FIELDS, 'is_active', 'menu', 'sort_order']
 
     def get_fields(self):
         fields = super().get_fields()

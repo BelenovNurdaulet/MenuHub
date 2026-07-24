@@ -15,7 +15,10 @@ login_schema = extend_schema(
     request=LoginRequest,
     responses={
         200: UserResponse,
-        401: OpenApiResponse(response=DetailResponse, description='Неверный логин или пароль'),
+        401: OpenApiResponse(
+            response=DetailResponse,
+            description='Неверный логин/пароль, пользователь или ресторан отключены',
+        ),
     },
 )
 
@@ -41,6 +44,7 @@ me_schema = extend_schema(
     responses={
         200: UserResponse,
         401: OpenApiResponse(response=DetailResponse, description='Не аутентифицирован'),
+        403: OpenApiResponse(response=DetailResponse, description='Ресторан пользователя отключён'),
     },
 )
 

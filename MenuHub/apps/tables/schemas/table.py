@@ -1,7 +1,16 @@
 from drf_spectacular.utils import OpenApiParameter, OpenApiResponse, extend_schema, extend_schema_view
 
 from MenuHub.core.http.serializers import DetailResponse
-from ..serializers import TableCreateRequest, TableListResponse, TableResponse, TableUpdateRequest
+from ..serializers import (
+    BulkDeleteResponse,
+    BulkStatusResponse,
+    BulkTableIdsRequest,
+    BulkTableStatusRequest,
+    TableCreateRequest,
+    TableListResponse,
+    TableResponse,
+    TableUpdateRequest,
+)
 
 table_schema = extend_schema_view(
     list=extend_schema(
@@ -44,4 +53,24 @@ table_schema = extend_schema_view(
         summary='Удалить стол',
         responses={204: OpenApiResponse(description='Удалён')},
     ),
+)
+
+bulk_delete_tables_schema = extend_schema(
+    tags=['Tables'],
+    summary='Массовое удаление столов',
+    request=BulkTableIdsRequest,
+    responses={
+        200: BulkDeleteResponse,
+        400: OpenApiResponse(response=DetailResponse, description='Ошибка валидации'),
+    },
+)
+
+bulk_status_tables_schema = extend_schema(
+    tags=['Tables'],
+    summary='Массовая смена статуса столов',
+    request=BulkTableStatusRequest,
+    responses={
+        200: BulkStatusResponse,
+        400: OpenApiResponse(response=DetailResponse, description='Ошибка валидации'),
+    },
 )

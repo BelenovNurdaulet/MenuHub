@@ -28,7 +28,7 @@ class TableRequestViewSet(viewsets.GenericViewSet):
         return [IsAuthenticated()]
 
     @list_schema
-    def list(self, request):
+    def list(self, request, *args, **kwargs):
         restaurant = getattr(request, 'restaurant', None)
         if restaurant is None:
             return Response({'detail': 'Ресторан не определён.'}, status=status.HTTP_400_BAD_REQUEST)
@@ -47,7 +47,7 @@ class TableRequestViewSet(viewsets.GenericViewSet):
         return Response(TableRequestResponse(qs, many=True).data)
 
     @create_schema
-    def create(self, request):
+    def create(self, request, *args, **kwargs):
         restaurant = getattr(request, 'restaurant', None)
         if restaurant is None:
             return Response({'detail': 'Ресторан не определён.'}, status=status.HTTP_400_BAD_REQUEST)
@@ -63,7 +63,7 @@ class TableRequestViewSet(viewsets.GenericViewSet):
         return Response(TableRequestResponse(table_request).data, status=status.HTTP_201_CREATED)
 
     @partial_update_schema
-    def partial_update(self, request, pk=None):
+    def partial_update(self, request, *args, pk=None, **kwargs):
         restaurant = getattr(request, 'restaurant', None)
         serializer = TableRequestUpdateRequest(data=request.data)
         serializer.is_valid(raise_exception=True)

@@ -11,6 +11,8 @@ class AuthService:
             raise ValueError('Неверный логин или пароль.')
         if not user.is_active:
             raise ValueError('Пользователь отключён.')
+        if user.restaurant_id and not user.restaurant.is_active:
+            raise ValueError('Ресторан отключён.')
         refresh = RefreshToken.for_user(user)
         return user, {'access': str(refresh.access_token), 'refresh': str(refresh)}
 

@@ -1,6 +1,8 @@
+from django.middleware.csrf import get_token
 from rest_framework import status
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
+from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
 from MenuHub.apps.users.serializers import UserResponse
@@ -12,6 +14,8 @@ from .services import AuthService
 
 class LoginView(APIView):
     permission_classes = [AllowAny]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'auth_login'
 
     @login_schema
     def post(self, request):
@@ -23,11 +27,17 @@ class LoginView(APIView):
             return Response({'detail': str(e)}, status=status.HTTP_401_UNAUTHORIZED)
         response = Response(UserResponse(user).data)
         set_auth_cookies(response, tokens)
+        # Форсируем выдачу csrftoken-cookie сразу при логине, чтобы фронт мог
+        # прочитать его и подставлять в X-CSRFToken на мутирующих запросах
+        # (см. CookieJWTAuthentication.enforce_csrf).
+        get_token(request)
         return response
 
 
 class RefreshTokenView(APIView):
     permission_classes = [AllowAny]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'auth_refresh'
 
     @refresh_schema
     def post(self, request):
@@ -50,6 +60,11 @@ class MeView(APIView):
     def get(self, request):
         from MenuHub.apps.users.models import User
         user = User.objects.select_related('restaurant').get(pk=request.user.pk)
+        if user.restaurant_id and not user.restaurant.is_active:
+            return Response({'detail': 'Ресторан отключён.'}, status=status.HTTP_403_FORBIDDEN)
+        # /me/ вызывается фронтом на каждой загрузке приложения — удобное место
+        # гарантированно освежить csrftoken-cookie (см. LoginView.post).
+        get_token(request)
         return Response(UserResponse(user).data)
 
 

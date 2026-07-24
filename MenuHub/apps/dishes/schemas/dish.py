@@ -1,10 +1,11 @@
 from drf_spectacular.utils import OpenApiParameter, OpenApiResponse, extend_schema, extend_schema_view
 
 from MenuHub.core.http.serializers import DetailResponse
-from ..models import TagCode
+from ..models import MarketingLabelCode, TagCode
 from ..serializers import DishCreateRequest, DishResponse, DishUpdateRequest
 
 _TAG_CHOICES = [slug for slug, _ in TagCode.choices]
+_MARKETING_LABEL_CHOICES = [slug for slug, _ in MarketingLabelCode.choices]
 
 dish_schema = extend_schema_view(
     list=extend_schema(
@@ -19,9 +20,18 @@ dish_schema = extend_schema_view(
             ),
             OpenApiParameter(
                 'tag', str,
-                description=f'Фильтр по тегу. Доступные: {", ".join(_TAG_CHOICES)}',
+                description=f'Фильтр по тегу-характеристике. Доступные: {", ".join(_TAG_CHOICES)}',
                 required=False,
                 enum=_TAG_CHOICES,
+            ),
+            OpenApiParameter(
+                'marketing_label', str,
+                description=(
+                    'Фильтр по маркетинговому ярлыку. '
+                    f'Доступные: {", ".join(_MARKETING_LABEL_CHOICES)}'
+                ),
+                required=False,
+                enum=_MARKETING_LABEL_CHOICES,
             ),
             OpenApiParameter('page', int, description='Номер страницы', required=False),
             OpenApiParameter('pageSize', int, description='Элементов на странице (макс. 100)', required=False),

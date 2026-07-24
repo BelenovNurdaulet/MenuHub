@@ -13,7 +13,7 @@ from .serializers import PromotionCreateRequest, PromotionListResponse, Promotio
 
 @promotion_schema
 class PromotionViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
-    queryset = Promotion.objects.prefetch_related('dishes', 'categories').all()
+    queryset = Promotion.objects.prefetch_related('targets__dish', 'targets__category').all()
     http_method_names = ['get', 'post', 'patch', 'delete']
     pagination_class = StandardPagination
     filter_backends = [SearchFilter]

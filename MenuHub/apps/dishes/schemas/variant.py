@@ -1,10 +1,7 @@
 from drf_spectacular.utils import OpenApiParameter, OpenApiResponse, extend_schema, extend_schema_view
 
 from MenuHub.core.http.serializers import DetailResponse
-from ..models import TagCode
 from ..serializers import DishVariantCreateRequest, DishVariantResponse, DishVariantUpdateRequest
-
-_TAG_CHOICES = [slug for slug, _ in TagCode.choices]
 
 dish_variant_schema = extend_schema_view(
     list=extend_schema(
@@ -13,12 +10,6 @@ dish_variant_schema = extend_schema_view(
         parameters=[
             OpenApiParameter('lang', str, description='Язык ответа', required=False, enum=['ru', 'kz', 'en']),
             OpenApiParameter(name='dish', description='Фильтр по ID блюда', required=False, type=int),
-            OpenApiParameter(
-                'tag', str,
-                description='Фильтр по тегу',
-                required=False,
-                enum=_TAG_CHOICES,
-            ),
         ],
         responses={200: DishVariantResponse(many=True)},
     ),

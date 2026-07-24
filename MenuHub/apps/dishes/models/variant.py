@@ -1,8 +1,8 @@
 from django.db import models
 
 from MenuHub.core.models import BaseModel
+from .choices import AmountUnit, PriceUnit
 from .dish import Dish
-from .tag import Tag
 
 
 class DishVariant(BaseModel):
@@ -13,16 +13,14 @@ class DishVariant(BaseModel):
     name_en = models.CharField(max_length=100, blank=True)
 
     price = models.DecimalField(max_digits=10, decimal_places=2)
+    price_unit = models.CharField(
+        max_length=20, choices=PriceUnit.choices, null=True, blank=True,
+    )
 
-    calories = models.PositiveIntegerField(null=True, blank=True)
-    proteins = models.DecimalField(max_digits=5, decimal_places=1, null=True, blank=True)
-    fats = models.DecimalField(max_digits=5, decimal_places=1, null=True, blank=True)
-    carbohydrates = models.DecimalField(max_digits=5, decimal_places=1, null=True, blank=True)
-    weight = models.PositiveIntegerField(null=True, blank=True)
-
-    tags = models.ManyToManyField(Tag, related_name='dish_variants', blank=True)
-
-    is_available = models.BooleanField(default=True)
+    amount_value = models.DecimalField(max_digits=7, decimal_places=2, null=True, blank=True)
+    amount_unit = models.CharField(
+        max_length=10, choices=AmountUnit.choices, null=True, blank=True,
+    )
 
     sort_order = models.PositiveIntegerField(default=0)
 

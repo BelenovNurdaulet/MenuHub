@@ -1,4 +1,6 @@
 from django.conf import settings
+from django.middleware.csrf import CsrfViewMiddleware
+from rest_framework import exceptions
 from rest_framework.response import Response
 from rest_framework_simplejwt.authentication import JWTAuthentication
 from rest_framework_simplejwt.exceptions import InvalidToken
@@ -8,6 +10,28 @@ REFRESH_COOKIE = 'refresh_token'
 
 _ACCESS_MAX_AGE = 60 * 60
 _REFRESH_MAX_AGE = 60 * 60 * 24 * 7
+
+_SAFE_METHODS = ('GET', 'HEAD', 'OPTIONS')
+
+
+class _CSRFCheck(CsrfViewMiddleware):
+    """`CsrfViewMiddleware.process_view` без побочных эффектов middleware — просто
+    возвращает причину отказа (или None), чтобы вызвать её вручную из authenticate().
+    DRF-вьюхи по умолчанию csrf_exempt (это делает APIView.as_view), поэтому
+    сама middleware в MIDDLEWARE запросы к API никогда не блокирует — CSRF для
+    cookie-based JWT приходится проверять здесь же, где мы знаем, что запрос
+    аутентифицирован через cookie, а не через заголовок."""
+
+    def _reject(self, request, reason):
+        return reason
+
+
+def _enforce_csrf(request) -> None:
+    check = _CSRFCheck(lambda r: None)
+    check.process_request(request)
+    reason = check.process_view(request, None, (), {})
+    if reason:
+        raise exceptions.PermissionDenied(f'CSRF Failed: {reason}')
 
 
 class CookieJWTAuthentication(JWTAuthentication):
@@ -19,7 +43,14 @@ class CookieJWTAuthentication(JWTAuthentication):
             validated_token = self.get_validated_token(access_token)
         except InvalidToken:
             return None
-        return self.get_user(validated_token), validated_token
+        user = self.get_user(validated_token)
+        # Аутентификация полностью на httpOnly-cookie (не на заголовке Authorization),
+        # поэтому — как и для SessionAuthentication — нужна отдельная CSRF-проверка
+        # для мутирующих запросов (double-submit: cookie `csrftoken` + заголовок
+        # X-CSRFToken, который выставляет фронт из packages/api-client/src/csrf.ts).
+        if request.method not in _SAFE_METHODS:
+            _enforce_csrf(request)
+        return user, validated_token
 
 
 def set_auth_cookies(response: Response, tokens: dict) -> None:
