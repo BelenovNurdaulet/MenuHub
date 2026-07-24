@@ -96,6 +96,14 @@ def build_profile_payload(restaurant: Restaurant) -> dict:
 
 # --- Меню ----------------------------------------------------------------------
 
+def _decimal_str(value) -> str | None:
+    # DecimalField внутри обычного ModelSerializer сам приводит значение к строке
+    # (coerce_to_string) — здесь payload собирается вручную (dict / SerializerMethodField),
+    # так что без явного str() DRF's default JSON encoder отдаёт Decimal как float
+    # (потеря точности + непоследовательность с '"price": "18751.00"' у самого блюда).
+    return None if value is None else str(value)
+
+
 def _serialize_promotion(promotion: Promotion | None) -> dict | None:
     if promotion is None:
         return None
@@ -105,7 +113,7 @@ def _serialize_promotion(promotion: Promotion | None) -> dict | None:
         'title_kz': promotion.title_kz,
         'title_en': promotion.title_en,
         'discount_type': promotion.discount_type,
-        'discount_value': promotion.discount_value,
+        'discount_value': _decimal_str(promotion.discount_value),
     }
 
 
@@ -128,7 +136,7 @@ class PublicDishResponse(serializers.ModelSerializer):
 
     def get_effective_price(self, obj):
         promotion = self.context.get('promotions_by_dish', {}).get(obj.id)
-        return compute_effective_price(obj, promotion)
+        return _decimal_str(compute_effective_price(obj, promotion))
 
     class Meta:
         model = Dish
@@ -208,7 +216,7 @@ def build_menu_payload(restaurant: Restaurant) -> dict:
             'description_en': p.description_en,
             'image': p.image.url if p.image else None,
             'discount_type': p.discount_type,
-            'discount_value': p.discount_value,
+            'discount_value': _decimal_str(p.discount_value),
         }
         for p in active_promotions
     ]
