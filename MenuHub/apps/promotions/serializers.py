@@ -95,11 +95,13 @@ class PromotionCreateRequest(serializers.ModelSerializer):
     class Meta:
         model = Promotion
         fields = [
+            'id',
             *TITLE_LANG_FIELDS, *DESCRIPTION_LANG_FIELDS,
             'image', 'discount_type', 'discount_value', 'priority',
             'dishes', 'categories',
             'start_date', 'end_date', 'is_active',
         ]
+        read_only_fields = ['id']
 
     def get_fields(self):
         fields = super().get_fields()
