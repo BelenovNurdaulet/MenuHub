@@ -97,7 +97,9 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'UTC'
+# Часовой пояс заведений: по нему начинаются и заканчиваются меню и акции, а гостевое
+# приложение считает «открыто/закрыто». В базе время по-прежнему хранится в UTC.
+TIME_ZONE = os.environ.get('RESTAURANT_TIME_ZONE') or 'Asia/Almaty'
 
 USE_I18N = True
 

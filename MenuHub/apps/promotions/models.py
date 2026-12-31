@@ -6,7 +6,7 @@ from MenuHub.core.models import BaseModel
 
 class PromotionQuerySet(models.QuerySet):
     def currently_active(self):
-        today = timezone.now().date()
+        today = timezone.localdate()
         return self.filter(is_active=True).filter(
             models.Q(start_date__isnull=True) | models.Q(start_date__lte=today)
         ).filter(
@@ -70,7 +70,7 @@ class Promotion(BaseModel):
     def is_currently_active(self) -> bool:
         if not self.is_active:
             return False
-        today = timezone.now().date()
+        today = timezone.localdate()
         if self.start_date and today < self.start_date:
             return False
         if self.end_date and today > self.end_date:

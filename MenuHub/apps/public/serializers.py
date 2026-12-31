@@ -9,14 +9,14 @@
 
 DishSchedule (расписание доступности блюда по времени суток) отдаётся как есть (сырые
 правила по дням недели) — само решение "доступно ли блюдо прямо сейчас" в payload не
-считается и не кешируется, а вычисляется на клиенте от текущего времени устройства (см.
-apps/client entities/dish/lib/resolveDishScheduleStatus.ts), той же схемой, что уже
-используется для часов работы ресторана (resolveTodayWorkingHours). Так кеш на несколько
+считается и не кешируется, а вычисляется на клиенте от текущего времени в часовом поясе
+ресторана (поле timezone профиля), той же схемой, что и часы работы ресторана. Так кеш на несколько
 минут не создаёт рассинхрон: правила расписания меняются редко (инвалидация кеша уже
 покрывает запись), а "сейчас" пересчитывается на каждый рендер без всякого кеша.
 """
 from __future__ import annotations
 
+from django.conf import settings as django_settings
 from rest_framework import serializers
 
 from MenuHub.apps.categories.models import Category
@@ -90,6 +90,7 @@ def build_profile_payload(restaurant: Restaurant) -> dict:
         'id': restaurant.id,
         'name': restaurant.name,
         'slug': restaurant.slug,
+        'timezone': django_settings.TIME_ZONE,
         'settings': PublicSettingsResponse(settings).data,
         'working_hours': PublicWorkingHoursResponse(working_hours, many=True).data,
         'social_links': PublicSocialLinkResponse(social_links, many=True).data,
