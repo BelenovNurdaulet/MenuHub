@@ -7,6 +7,7 @@ from rest_framework.views import APIView
 from MenuHub.apps.restaurants.models import Restaurant, RestaurantSettings
 from MenuHub.apps.tables.models import Table
 from MenuHub.core.cache.public import get_cached_menu, get_cached_profile, refresh_restaurant_public_cache
+from MenuHub.core.http.throttling import PublicReadThrottle
 
 
 def _not_found() -> Response:
@@ -28,7 +29,7 @@ def _cached_response(payload: dict) -> Response:
 
 class PublicRestaurantProfileView(APIView):
     permission_classes = [AllowAny]
-    throttle_classes = [ScopedRateThrottle]
+    throttle_classes = [PublicReadThrottle]
     throttle_scope = 'public_read'
 
     def get(self, request, slug: str):
@@ -45,7 +46,7 @@ class PublicRestaurantProfileView(APIView):
 
 class PublicRestaurantMenuView(APIView):
     permission_classes = [AllowAny]
-    throttle_classes = [ScopedRateThrottle]
+    throttle_classes = [PublicReadThrottle]
     throttle_scope = 'public_read'
 
     def get(self, request, slug: str):

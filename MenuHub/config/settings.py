@@ -117,6 +117,9 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 AUTH_USER_MODEL = 'users.User'
 
+# Ключ сервера гостевого меню, см. core/http/throttling.py. Пусто — исключения из лимита нет.
+SSR_INTERNAL_KEY = os.environ.get('SSR_INTERNAL_KEY', '')
+
 REST_FRAMEWORK = {
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
     'DEFAULT_AUTHENTICATION_CLASSES': [
