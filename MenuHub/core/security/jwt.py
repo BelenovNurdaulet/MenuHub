@@ -61,7 +61,12 @@ class CookieJWTAuthentication(JWTAuthentication):
             validated_token = self.get_validated_token(access_token)
         except InvalidToken:
             return None
-        user = self.get_user(validated_token)
+        try:
+            user = self.get_user(validated_token)
+        except exceptions.AuthenticationFailed:
+            # Пароль сменили или пользователя отключили. Считаем запрос анонимным, а не
+            # падаем с 401: иначе со старой cookie нельзя было бы даже войти заново.
+            return None
         # Аутентификация полностью на httpOnly-cookie (не на заголовке Authorization),
         # поэтому — как и для SessionAuthentication — нужна отдельная CSRF-проверка
         # для мутирующих запросов (double-submit: cookie `csrftoken` + заголовок

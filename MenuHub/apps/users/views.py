@@ -3,9 +3,11 @@ from rest_framework.decorators import action
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.filters import SearchFilter
 from rest_framework.response import Response
+from rest_framework_simplejwt.tokens import RefreshToken
 
 from MenuHub.core.http.pagination import StandardPagination
 from MenuHub.core.http.permissions import IsAdmin, IsSuperAdmin
+from MenuHub.core.security.jwt import set_auth_cookies
 from .models import User
 from .schemas import bulk_delete_schema, bulk_status_schema, global_user_schema, set_password_schema, user_schema
 from .serializers import (
@@ -79,7 +81,12 @@ class UserViewSet(viewsets.ModelViewSet):
         serializer.is_valid(raise_exception=True)
         user.set_password(serializer.validated_data['password'])
         user.save(update_fields=['password', 'updated_at'])
-        return Response(status=status.HTTP_204_NO_CONTENT)
+        response = Response(status=status.HTTP_204_NO_CONTENT)
+        if user.pk == request.user.pk:
+            # Смена пароля отзывает все токены; свою текущую сессию сохраняем.
+            refresh = RefreshToken.for_user(user)
+            set_auth_cookies(response, {'access': str(refresh.access_token), 'refresh': str(refresh)})
+        return response
 
     @bulk_delete_schema
     @action(detail=False, methods=['post'], url_path='bulk-delete')
