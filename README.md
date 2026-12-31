@@ -46,6 +46,11 @@ docker-compose up --build
 On first start, migrations run automatically and a superadmin is created from
 `ADMIN_USERNAME` / `ADMIN_PASSWORD`. There is no default password.
 
+**3. Tests**
+```bash
+docker compose exec web python manage.py test MenuHub --settings=MenuHub.config.settings_test
+```
+
 ## API
 
 | URL | Description |
