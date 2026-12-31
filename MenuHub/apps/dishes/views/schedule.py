@@ -3,6 +3,7 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from MenuHub.core.cache.public import refresh_restaurant_public_cache
 from MenuHub.core.http.permissions import IsAdmin
 from ..models import Dish, DishSchedule
 from ..schemas import dish_schedule_get_schema, dish_schedule_patch_schema
@@ -74,5 +75,6 @@ class DishScheduleView(APIView):
                     'ends_at': item.get('ends_at'),
                 },
             )
+        refresh_restaurant_public_cache(request.restaurant)
 
         return Response(DishScheduleResponse(self._schedule_queryset(dish), many=True).data)

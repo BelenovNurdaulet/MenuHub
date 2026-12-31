@@ -24,9 +24,10 @@ class DishScheduleItemRequest(serializers.ModelSerializer):
                 raise serializers.ValidationError(
                     'Укажите время начала и окончания доступности.'
                 )
-            if ends_at <= starts_at:
+            # ends_at < starts_at — окно через полночь (22:00–02:00).
+            if ends_at == starts_at:
                 raise serializers.ValidationError(
-                    'Время окончания должно быть позже времени начала.'
+                    'Время начала и окончания не должно совпадать.'
                 )
         elif starts_at or ends_at:
             raise serializers.ValidationError(
