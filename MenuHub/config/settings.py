@@ -123,6 +123,10 @@ REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': [
         'rest_framework.permissions.IsAuthenticated',
     ],
+    # Сколько доверенных прокси стоит перед Django (сейчас один — nginx). Без этого DRF
+    # берёт для лимитов весь X-Forwarded-For, который клиент подделывает, обходя лимит.
+    # Если перед nginx появится ещё балансировщик/CDN — увеличить через env.
+    'NUM_PROXIES': int(os.environ.get('TRUSTED_PROXY_COUNT', '1')),
     # Скоупы применяются точечно через throttle_scope на вьюхах (сейчас — login/refresh);
     # без явного throttle_classes на вьюхе троттлинг не действует.
     'DEFAULT_THROTTLE_RATES': {
