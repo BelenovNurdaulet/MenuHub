@@ -1,9 +1,8 @@
 from rest_framework import viewsets
-from rest_framework.permissions import IsAuthenticated
 
 from MenuHub.core.http.mixins import TenantViewSetMixin
 from MenuHub.core.http.pagination import StandardPagination
-from MenuHub.core.http.permissions import IsAdmin
+from MenuHub.core.http.permissions import IsAdmin, IsRestaurantStaff
 from ..models import TableGroup
 from ..schemas import table_group_schema
 from ..serializers import (
@@ -23,7 +22,7 @@ class TableGroupViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
     def get_permissions(self):
         if self.action in ('create', 'partial_update', 'destroy'):
             return [IsAdmin()]
-        return [IsAuthenticated()]
+        return [IsRestaurantStaff()]
 
     def get_serializer_class(self):
         if self.action == 'list':

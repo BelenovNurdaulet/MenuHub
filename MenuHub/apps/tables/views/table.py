@@ -1,11 +1,10 @@
 from rest_framework import viewsets
 from rest_framework.decorators import action
-from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
 from MenuHub.core.http.mixins import TenantViewSetMixin
 from MenuHub.core.http.pagination import StandardPagination
-from MenuHub.core.http.permissions import IsAdmin
+from MenuHub.core.http.permissions import IsAdmin, IsRestaurantStaff
 from ..models import Table
 from ..schemas import bulk_delete_tables_schema, bulk_status_tables_schema, table_schema
 from ..serializers import (
@@ -29,7 +28,7 @@ class TableViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
     def get_permissions(self):
         if self.action in ('create', 'partial_update', 'destroy', 'bulk_delete', 'bulk_status'):
             return [IsAdmin()]
-        return [IsAuthenticated()]
+        return [IsRestaurantStaff()]
 
     def get_serializer_class(self):
         if self.action == 'list':
