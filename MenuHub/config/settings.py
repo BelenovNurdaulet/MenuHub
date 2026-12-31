@@ -2,14 +2,20 @@ import os
 from datetime import timedelta
 from pathlib import Path
 
+from django.core.exceptions import ImproperlyConfigured
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = os.environ.get(
-    'DJANGO_SECRET_KEY',
-    'django-insecure-0h1td#i7r&bmt)+-ow!$_bwgjiqe92ob9!#95or3fmp0ru(xl5'
-)
+# Этим ключом подписываются JWT: зная его, можно выпустить токен суперадмина. Поэтому
+# запасного значения нет — без своего ключа приложение не стартует.
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', '')
+if not SECRET_KEY or SECRET_KEY == 'your-secret-key-here' or SECRET_KEY.startswith('django-insecure-'):
+    raise ImproperlyConfigured(
+        'Задайте свой DJANGO_SECRET_KEY в .env. Сгенерировать: '
+        'python -c "import secrets; print(secrets.token_urlsafe(50))"'
+    )
 
-DEBUG = os.environ.get('DJANGO_DEBUG', 'True') == 'True'
+DEBUG = os.environ.get('DJANGO_DEBUG', 'False') == 'True'
 
 _allowed_hosts_env = os.environ.get('ALLOWED_HOSTS', '')
 if _allowed_hosts_env:

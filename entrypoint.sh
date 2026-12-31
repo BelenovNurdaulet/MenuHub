@@ -5,12 +5,7 @@ python manage.py makemigrations --noinput
 python manage.py migrate --noinput
 python manage.py collectstatic --noinput
 
-python manage.py shell -c "
-from MenuHub.apps.users.models import User
-if not User.objects.filter(username='admin').exists():
-    User.objects.create_superuser(username='admin', password='123456')
-    print('Admin created')
-"
+python manage.py ensure_admin
 
 python manage.py shell -c "
 from MenuHub.apps.dishes.models import MarketingLabel, MarketingLabelCode, Tag, TagCode

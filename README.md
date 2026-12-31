@@ -35,14 +35,16 @@ cd MenuHub
 cp .env.example .env
 ```
 
+Fill in `DJANGO_SECRET_KEY` and `ADMIN_PASSWORD` in `.env`: the app does not start without its own secret key.
+For local development also set `DJANGO_DEBUG=True`.
+
 **2. Run**
 ```bash
 docker-compose up --build
 ```
 
-On first start, migrations run automatically and a default admin is created:
-- username: `admin`
-- password: `123456`
+On first start, migrations run automatically and a superadmin is created from
+`ADMIN_USERNAME` / `ADMIN_PASSWORD`. There is no default password.
 
 ## API
 
