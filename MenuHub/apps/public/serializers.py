@@ -122,9 +122,15 @@ def _serialize_promotion(promotion: Promotion | None) -> dict | None:
 
 
 class PublicDishVariantResponse(serializers.ModelSerializer):
+    effective_price = serializers.SerializerMethodField()
+
+    def get_effective_price(self, obj):
+        promotion = self.context.get('promotions_by_dish', {}).get(obj.dish_id)
+        return _decimal_str(compute_effective_price(obj, promotion))
+
     class Meta:
         model = DishVariant
-        fields = ['id', *NAME_LANG_FIELDS, *PRICE_FIELDS, 'sort_order']
+        fields = ['id', *NAME_LANG_FIELDS, *PRICE_FIELDS, 'effective_price', 'sort_order']
 
 
 class PublicDishScheduleResponse(serializers.ModelSerializer):

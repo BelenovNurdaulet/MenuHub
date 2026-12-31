@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from django.core.cache import cache
 
-_VERSION = 'v1'
+_VERSION = 'v2'
 
 # Подстраховка на случай пропущенной явной инвалидации — не основной механизм.
 DEFAULT_TIMEOUT = 60 * 10

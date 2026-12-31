@@ -12,7 +12,7 @@
 """
 from __future__ import annotations
 
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from typing import Iterable, Optional
 
 from django.db.models import Q
@@ -104,13 +104,16 @@ def resolve_promotions_for_dishes(dishes: Iterable) -> dict[int, Optional[Promot
     return best_by_dish
 
 
-def compute_effective_price(dish, promotion: Optional[Promotion]) -> Decimal | None:
-    price = dish.price
-    if promotion is None or price is None:
+def compute_effective_price(item, promotion: Optional[Promotion]) -> Decimal | None:
+    """Цена блюда или его варианта с учётом акции. Акция никогда не повышает цену."""
+    price = item.price
+    if promotion is None or price is None or not promotion.discount_value:
         return price
-    if promotion.discount_type == Promotion.DiscountType.PERCENTAGE and promotion.discount_value:
-        discount = price * promotion.discount_value / Decimal('100')
-        return max(price - discount, Decimal('0'))
-    if promotion.discount_type == Promotion.DiscountType.FIXED and promotion.discount_value is not None:
-        return promotion.discount_value
-    return price
+    if promotion.discount_type == Promotion.DiscountType.PERCENTAGE:
+        discounted = price * (Decimal('100') - promotion.discount_value) / Decimal('100')
+    elif promotion.discount_type == Promotion.DiscountType.FIXED:
+        discounted = promotion.discount_value
+    else:
+        return price
+    discounted = discounted.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+    return min(price, max(discounted, Decimal('0.00')))
