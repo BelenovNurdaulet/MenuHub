@@ -6,6 +6,7 @@ from ..serializers import SettingsResponse, SettingsUpdateRequest
 get_schema = extend_schema(
     tags=['Restaurant Settings'],
     summary='Получить настройки ресторана',
+    description='`wifi_name` и `wifi_password` возвращаются только сотрудникам этого ресторана.',
     responses={200: SettingsResponse},
 )
 

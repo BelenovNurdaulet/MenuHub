@@ -1,5 +1,6 @@
 from rest_framework import serializers
 
+from MenuHub.core.http.permissions import is_restaurant_staff
 from ..models import RestaurantSettings
 from .working_hours import WorkingHoursResponse
 from .social_link import SocialLinkResponse, ordered_social_links
@@ -34,6 +35,16 @@ class SettingsResponse(serializers.ModelSerializer):
 
     def get_social_links(self, obj):
         return SocialLinkResponse(ordered_social_links(obj.restaurant), many=True).data
+
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        # GET настроек открыт всем (AllowAny), поэтому Wi-Fi отдаём только сотрудникам
+        # этого ресторана — в публичном payload'е его нет по той же причине.
+        request = self.context.get('request')
+        if request is None or not is_restaurant_staff(request.user, instance.restaurant):
+            for field in WIFI_FIELDS:
+                data.pop(field, None)
+        return data
 
     class Meta:
         model = RestaurantSettings
